@@ -1,0 +1,10 @@
+[
+  {"label":"OpenStreetMap 地图与贡献者 · ODbL","url":"https://www.openstreetmap.org/copyright"},
+  {"label":"Geofabrik · 上海矢量地图提取","url":"https://download.geofabrik.de/asia/china/shanghai.html"},
+  {"label":"Copernicus DEM · 地表高程","url":"https://spacedata.copernicus.eu/collections/copernicus-digital-elevation-model"},
+  {"label":"Sentinel-2 L2A · 2025-09-16 上海地表影像","url":"https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_51RUQ_20250916_1_L2A"},
+  {"label":"Sentinel-2 L2A · 2026-02-21 补充观测 · Contains modified Copernicus Sentinel data 2025–2026","url":"https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_51RUQ_20260221_0_L2A"},
+  {"label":"ESA WorldCover · 地表覆盖","url":"https://esa-worldcover.org/en/data-access"},
+  {"label":"CNBH · 全国建筑高度数据与适用尺度","url":"https://doi.org/10.5281/zenodo.7923866"},
+  {"label":"CMAB · 上海逐栋屋顶轮廓与高度估算（CC BY 4.0，裁剪配准）","url":"https://doi.org/10.6084/m9.figshare.27992417.v2"}
+]

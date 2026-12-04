@@ -1,0 +1,4 @@
+node_modules/
+dist/
+*.new
+.DS_Store

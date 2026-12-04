@@ -1,0 +1,42 @@
+{
+  "id": "yuemiao",
+  "name": "岳王庙 · 忠烈祠",
+  "area": "西湖北山街",
+  "heritage": true,
+  "aliases": "岳飞庙 忠烈庙 岳庙",
+  "x": -8624.475,
+  "z": -2198.35,
+  "lon": 120.1304090271646,
+  "lat": 30.254831396817377,
+  "height": 15.1,
+  "width": 30,
+  "depth": 29,
+  "glb": "yuemiao.glb",
+  "file": "yuemiao.glb",
+  "priority": 4,
+  "view": {
+    "azimuth": 225,
+    "elevation": 6,
+    "distance": 38,
+    "target": [
+      0,
+      6.8,
+      0
+    ]
+  },
+  "singleView": {
+    "azimuth": 225,
+    "elevation": 6,
+    "distance": 38,
+    "target": [
+      0,
+      6.8,
+      0
+    ]
+  },
+  "excludeOsmIds": [
+    "w436322031"
+  ],
+  "sourceUrl": "https://www.hzarchives.org.cn/info/6769",
+  "description": "北山街岳庙的正殿。双重檐之下是朱漆柱、石雕圆窗和右读的“心昭天日”匾。平面依忠烈祠的地图轮廓，檐高、斗拱和雕饰依实景比例复原。"
+}

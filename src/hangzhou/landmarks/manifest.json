@@ -1,0 +1,400 @@
+[
+  {
+    "id": "sun",
+    "name": "杭州国际会议中心",
+    "area": "钱江新城",
+    "x": -1055,
+    "z": -1083,
+    "lon": 120.2090407,
+    "lat": 30.2447698,
+    "height": 85,
+    "width": 170.96,
+    "depth": 161.86,
+    "glb": "sun.glb",
+    "file": "sun.glb",
+    "description": "直径85米的金色球壳从13米高的会议裙房升起，金色蜂窝板与中庭玻璃共同反射江岸天光，客房横向窗带在中庭两侧收住。",
+    "sourceUrl": "https://ap.hunterdouglas.asia/project/hangzhou-international-conference-center",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:Hangzhou_International_Conference_Center,_Zhejiang.jpg",
+    "photoAuthor": "钉钉",
+    "photoLicense": "CC BY-SA 4.0",
+    "view": {
+      "azimuth": 220,
+      "elevation": 9,
+      "distance": 245
+    },
+    "excludeOsmIds": [
+      "w626826759",
+      "w626826760",
+      "w626826766",
+      "w626826767",
+      "w626826768",
+      "w626826769",
+      "w626826770",
+      "w626826771",
+      "w626826772",
+      "w626826773",
+      "w626826774",
+      "w626826775",
+      "w626826776",
+      "w626826777",
+      "w626826778",
+      "w626826779",
+      "w626838539",
+      "w626838542",
+      "w626838544",
+      "w626838545",
+      "w626838546",
+      "w626838547",
+      "w626838548",
+      "w626838549",
+      "w626838551",
+      "w626838553",
+      "w626838555",
+      "w626838557",
+      "w626838559",
+      "w626838560"
+    ],
+    "materialSource": "Seedream 5.5",
+    "bounds": [
+      [
+        -71.48084259033203,
+        0,
+        -94.88500213623047
+      ],
+      [
+        99.48084259033203,
+        85,
+        66.97979736328125
+      ]
+    ],
+    "views": "sun-views.jpg",
+    "materials": "sun-materials.jpg",
+    "thumbnail": "sun-thumb.jpg",
+    "singleView": {
+      "azimuth": 49,
+      "elevation": 8,
+      "distance": 200
+    }
+  },
+  {
+    "id": "moon",
+    "name": "杭州大剧院",
+    "area": "钱江新城",
+    "x": -868,
+    "z": -1320,
+    "lon": 120.2109832,
+    "lat": 30.2469078,
+    "height": 46.5,
+    "width": 149.79,
+    "depth": 142.29,
+    "glb": "moon.glb",
+    "file": "moon.glb",
+    "description": "斜向玻璃月牙与钛板反壳围合大厅，中央体量如蚌中珍珠。",
+    "sourceUrl": "https://hznews.hangzhou.com.cn/wenti/content/2014-11/21/content_5535291.htm",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:Hangzhou_Grand_Theatre.jpg",
+    "photoAuthor": "钉钉",
+    "photoLicense": "CC BY-SA 4.0",
+    "view": {
+      "azimuth": 135,
+      "elevation": 15,
+      "distance": 240
+    },
+    "excludeOsmIds": [
+      "w626826745",
+      "w626826746",
+      "w626826747",
+      "w626826748",
+      "w626826749",
+      "w626826750",
+      "w626826751",
+      "w626826752",
+      "w626826753",
+      "w626826754",
+      "w626838816",
+      "w626838817",
+      "w626838818",
+      "w626838819"
+    ],
+    "materialSource": "Seedream 5.5",
+    "bounds": [
+      [
+        -77.4438247680664,
+        0,
+        -71.18277740478516
+      ],
+      [
+        72.3458023071289,
+        46.5,
+        71.11021423339844
+      ]
+    ],
+    "views": "moon-views.jpg",
+    "materials": "moon-materials.jpg",
+    "thumbnail": "moon-thumb.jpg"
+  },
+  {
+    "id": "civic",
+    "name": "杭州市民中心",
+    "area": "钱江新城",
+    "x": -1423,
+    "z": -1550,
+    "lon": 120.2052179,
+    "lat": 30.2489826,
+    "height": 109.6,
+    "width": 195.32,
+    "depth": 194.69,
+    "glb": "civic.glb",
+    "file": "civic.glb",
+    "description": "六幢弧形塔楼围抱圆形庭院，两层空中连廊环接塔楼。外围四幢服务配楼依其街区实测轮廓落位。",
+    "sourceUrl": "https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web3183/site/picture/olduploads/P020140730356544660198.pdf",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:Hangzhou_citizen_center_5.jpg",
+    "photoAuthor": "钉钉",
+    "photoLicense": "CC BY-SA 4.0",
+    "view": {
+      "azimuth": 315,
+      "elevation": 15,
+      "distance": 380
+    },
+    "excludeOsmIds": [
+      "r4762996",
+      "w336830558",
+      "w336830559",
+      "w336830561",
+      "w336830562",
+      "w336830564",
+      "w336830565",
+      "w582480145",
+      "w582480146"
+    ],
+    "materialSource": "Seedream 5.5",
+    "bounds": [
+      [
+        -97.65873718261719,
+        0,
+        -97.67705535888672
+      ],
+      [
+        97.66451263427734,
+        109.5999984741211,
+        97.01382446289062
+      ]
+    ],
+    "views": "civic-views.jpg",
+    "materials": "civic-materials.jpg",
+    "thumbnail": "civic-thumb.jpg"
+  },
+  {
+    "id": "raffles",
+    "name": "杭州来福士中心",
+    "area": "钱江新城",
+    "x": -1105,
+    "z": -1791,
+    "lon": 120.2085213,
+    "lat": 30.2511567,
+    "height": 250.59,
+    "width": 181.26,
+    "depth": 231.61,
+    "glb": "raffles.glb",
+    "file": "raffles.glb",
+    "description": "两幢流线形塔身从商业裙房转出，银色竖肋与蓝色玻璃顺着塔体扭转。",
+    "sourceUrl": "https://www.unstudio.com/projects/raffles/",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:Hangzhou_Raffles_20180708.jpg",
+    "photoAuthor": "Simon Wade",
+    "photoLicense": "CC BY-SA 4.0",
+    "view": {
+      "azimuth": 225,
+      "elevation": 14,
+      "distance": 410
+    },
+    "excludeOsmIds": [
+      "w513264350"
+    ],
+    "materialSource": "Seedream 5.5",
+    "bounds": [
+      [
+        -88.61599731445312,
+        0,
+        -127.88899993896484
+      ],
+      [
+        92.64399719238281,
+        250.5940399169922,
+        103.72100067138672
+      ]
+    ],
+    "views": "raffles-views.jpg",
+    "materials": "raffles-materials.jpg",
+    "thumbnail": "raffles-thumb.jpg"
+  },
+  {
+    "id": "lotus",
+    "name": "杭州奥体中心体育场",
+    "area": "奥体博览城",
+    "x": 425,
+    "z": 366,
+    "lon": 120.2244149,
+    "lat": 30.2316983,
+    "height": 59.67,
+    "width": 288.33,
+    "depth": 342.65,
+    "glb": "lotus.glb",
+    "file": "lotus.glb",
+    "description": "大莲花的二十八片大花瓣与二十七片小花瓣包裹开放的田径场。",
+    "sourceUrl": "https://www.nbbj.cn/work/hangzhou-olympic-sports-center/",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:Hangzhou_Olympic_Sports_Center_Stadium2021.jpg",
+    "photoAuthor": "Charlie fong",
+    "photoLicense": "CC BY-SA 4.0",
+    "view": {
+      "azimuth": 135,
+      "elevation": 30,
+      "distance": 520
+    },
+    "excludeOsmIds": [
+      "r8718531",
+      "w626826698",
+      "w626826700",
+      "w626826703",
+      "w626826704",
+      "w626826708",
+      "w626826715",
+      "w626826717",
+      "w626826718",
+      "w626826721",
+      "w626826727",
+      "w626826729",
+      "w626826730",
+      "w626826734",
+      "w626826736",
+      "w626826739",
+      "w626832622",
+      "w626832624",
+      "w626832626",
+      "w626832627",
+      "w626832631",
+      "w626832632",
+      "w626832634",
+      "w626832640",
+      "w626832644",
+      "w626832648",
+      "w626832651",
+      "w626832656",
+      "w626832661",
+      "w626832664",
+      "w626832665",
+      "w626832666",
+      "w626832667",
+      "w626832669",
+      "w626832671",
+      "w626832674",
+      "w626832675",
+      "w626832677",
+      "w626832679",
+      "w626832680",
+      "w626832682"
+    ],
+    "materialSource": "Seedream 5.5",
+    "bounds": [
+      [
+        -144.16517639160156,
+        0,
+        -171.3267364501953
+      ],
+      [
+        144.16517639160156,
+        59.667076110839844,
+        171.3267364501953
+      ]
+    ],
+    "views": "lotus-views.jpg",
+    "materials": "lotus-materials.jpg",
+    "thumbnail": "lotus-thumb.jpg"
+  },
+  {
+    "id": "tennis",
+    "name": "杭州奥体中心网球中心",
+    "area": "奥体博览城",
+    "x": 866,
+    "z": 574,
+    "lon": 120.228996,
+    "lat": 30.2298219,
+    "height": 38.22,
+    "width": 142.13,
+    "depth": 142.13,
+    "glb": "tennis.glb",
+    "file": "tennis.glb",
+    "description": "小莲花外围二十四片固定瓣，中央八片旋转顶瓣围出网球场上空的开口。",
+    "sourceUrl": "https://www.hangzhou2022.cn/xwzx/jdxw/ttxw/202206/t20220627_50173.shtml",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:Tennis_Center_in_Hangzhou_Olympic_Sports_Expo_Center.jpg",
+    "photoAuthor": "Charlie fong",
+    "photoLicense": "CC BY-SA 4.0",
+    "view": {
+      "azimuth": 168,
+      "elevation": 22,
+      "distance": 215
+    },
+    "excludeOsmIds": [
+      "r9874418"
+    ],
+    "materialSource": "Seedream 5.5",
+    "bounds": [
+      [
+        -71.06640625,
+        0,
+        -71.06640625
+      ],
+      [
+        71.06640625,
+        38.21859359741211,
+        71.06640625
+      ]
+    ],
+    "views": "tennis-views.jpg",
+    "materials": "tennis-materials.jpg",
+    "thumbnail": "tennis-thumb.jpg"
+  },
+  {
+    "id": "gate",
+    "name": "杭州世纪中心 · 杭州之门",
+    "area": "钱江世纪城",
+    "x": 1208.5,
+    "z": 582.5,
+    "lon": 120.2325539,
+    "lat": 30.2297452,
+    "height": 308.84,
+    "width": 122.76,
+    "depth": 143.22,
+    "glb": "gate.glb",
+    "file": "gate.glb",
+    "description": "两座塔楼立于连续基座之上，内侧曲面向外张开，中央连桥形成杭州之门。",
+    "sourceUrl": "https://www.gzw.sh.gov.cn/shgzw_zxzx_gqdt/20230926/62c342deb8714077bebe55c65479eb75.html",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:20230523%E6%9D%AD%E5%B7%9E%E4%B9%8B%E9%97%A8.jpg",
+    "photoAuthor": "MasaneMiyaPA",
+    "photoLicense": "CC BY-SA 4.0",
+    "view": {
+      "azimuth": 135,
+      "elevation": 14,
+      "distance": 540
+    },
+    "excludeOsmIds": [
+      "w1015040645",
+      "w1015040646",
+      "w1015040647"
+    ],
+    "materialSource": "Seedream 5.5",
+    "bounds": [
+      [
+        -61.382164001464844,
+        0,
+        -71.60994720458984
+      ],
+      [
+        61.382164001464844,
+        308.8397521972656,
+        71.60994720458984
+      ]
+    ],
+    "views": "gate-views.jpg",
+    "materials": "gate-materials.jpg",
+    "thumbnail": "gate-thumb.jpg"
+  }
+]

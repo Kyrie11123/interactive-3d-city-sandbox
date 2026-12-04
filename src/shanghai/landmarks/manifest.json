@@ -1,0 +1,998 @@
+[
+  {
+    "id": "hsbc",
+    "name": "外滩十二号 · 原汇丰银行大楼",
+    "nameEn": "HSBC Building, the Bund",
+    "description": "三段横向古典石立面、中央六根带叶饰柱头和凹槽柱身的科林斯巨柱、柱廊后的拱窗、上方鼓座及铜色穹顶，两翼紧沿街线。",
+    "x": -461.733,
+    "z": 170.259,
+    "lon": 121.48535333,
+    "lat": 31.23796434,
+    "height": 46.3,
+    "sourceUrl": "https://www.shjsjtdw.cn/node2/n59/u1ai14590.html",
+    "osm": "r2380996",
+    "excludeOsmIds": [
+      "r2380996"
+    ],
+    "depth": 63.8391652532079,
+    "footprintYawDegrees": 7.193,
+    "view": {
+      "azimuth": 78,
+      "elevation": 15,
+      "distance": 136,
+      "targetHeight": 22.69,
+      "target": [
+        0.0,
+        22.69,
+        -0.0
+      ]
+    },
+    "foundation": "ground",
+    "file": "hsbc.glb",
+    "thumbnail": "hsbc-thumb.jpg",
+    "glb": "hsbc.glb",
+    "geometryBounds": {
+      "min": [
+        -38.493,
+        0.0,
+        -47.094
+      ],
+      "max": [
+        36.867,
+        46.3,
+        47.372
+      ]
+    },
+    "rotationY": 0,
+    "metersPerUnit": 1,
+    "localGroundY": 0.0,
+    "surveyAzimuth": 78,
+    "heightModel": 46.3,
+    "meshCount": 35,
+    "triangleCount": 105008,
+    "observedMaterialSlots": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "surfaces": [
+      {
+        "slot": 0,
+        "appearance": "浅灰花岗岩墙面",
+        "material": "STONE_主立面浅暖灰花岗石",
+        "packedImages": [
+          "albedo-0-C6BBA8.jpg",
+          "normal-0.png"
+        ]
+      },
+      {
+        "slot": 1,
+        "appearance": "风化的浅色柱头细石",
+        "material": "STONE_柱头与石雕",
+        "packedImages": [
+          "albedo-1-D2C9B7.jpg",
+          "normal-1.png"
+        ]
+      },
+      {
+        "slot": 2,
+        "appearance": "深古铜色穹顶金属搭接",
+        "material": "COPPER_铜包穹隆",
+        "packedImages": [
+          "albedo-2-8A8276.jpg",
+          "normal-2.png"
+        ]
+      },
+      {
+        "slot": 3,
+        "appearance": "深褐金属窗框及暗窗玻璃",
+        "material": "GLASS_深青铜窗与玻璃",
+        "packedImages": [
+          "albedo-3-514D48.jpg",
+          "normal-3.png"
+        ]
+      }
+    ],
+    "landmarkSurfaceCount": 4,
+    "baseSpace": "ground",
+    "foundationType": "ground",
+    "area": "浦西 · 外滩",
+    "singleView": {
+      "azimuth": 78,
+      "elevation": 15,
+      "distance": 136,
+      "targetHeight": 22.69,
+      "target": [
+        0.0,
+        22.69,
+        -0.0
+      ]
+    },
+    "osmSource": "https://www.openstreetmap.org/relation/2380996"
+  },
+  {
+    "id": "customs",
+    "name": "江海关大楼",
+    "nameEn": "Custom House, Shanghai",
+    "description": "沿江立面中央方形钟楼层层上收，顶部四面钟盘和塔亭，低层拱廊、古典台基、高层竖向窗列，体量与旁边的原汇丰大楼分离。",
+    "x": -453.923,
+    "z": 98.113,
+    "lon": 121.4854353,
+    "lat": 31.23861506,
+    "height": 79.2,
+    "sourceUrl": "https://touch.shio.gov.cn/jsp/zfxw_detail.jsp?id=20250929181837586",
+    "osm": "w178407318",
+    "excludeOsmIds": [
+      "w178407318",
+      "w178407323",
+      "w178407326",
+      "w178407328",
+      "w178407330",
+      "w178407333"
+    ],
+    "depth": 23.45591364340514,
+    "footprintYawDegrees": 6.636,
+    "view": {
+      "azimuth": 70,
+      "elevation": 12,
+      "distance": 159,
+      "targetHeight": 38.81,
+      "target": [
+        0.0,
+        38.81,
+        -0.0
+      ]
+    },
+    "foundation": "ground",
+    "file": "customs.glb",
+    "thumbnail": "customs-thumb.jpg",
+    "glb": "customs.glb",
+    "geometryBounds": {
+      "min": [
+        -16.753,
+        0.0,
+        -22.591
+      ],
+      "max": [
+        15.949,
+        79.2,
+        20.666
+      ]
+    },
+    "rotationY": 0,
+    "metersPerUnit": 1,
+    "localGroundY": 0.0,
+    "surveyAzimuth": 70,
+    "heightModel": 79.2,
+    "meshCount": 38,
+    "triangleCount": 63556,
+    "observedMaterialSlots": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "surfaces": [
+      {
+        "slot": 0,
+        "appearance": "深浅灰花岗岩分缝",
+        "material": "STONE_花岗岩墙与石柱",
+        "packedImages": [
+          "albedo-0-BAAE99.jpg",
+          "normal-0.png"
+        ]
+      },
+      {
+        "slot": 1,
+        "appearance": "白色钟面及深色刻度",
+        "material": "CLOCK_象牙白钟盘",
+        "packedImages": [
+          "albedo-1-F1E4BE.jpg",
+          "normal-1.png"
+        ]
+      },
+      {
+        "slot": 2,
+        "appearance": "铜色塔顶金属",
+        "material": "COPPER_铜皮屋面",
+        "packedImages": [
+          "albedo-2-537166.jpg",
+          "normal-2.png"
+        ]
+      },
+      {
+        "slot": 3,
+        "appearance": "木褐色窗框玻璃",
+        "material": "GLASS_深暖灰窗格",
+        "packedImages": [
+          "albedo-3-53544D.jpg",
+          "normal-3.png"
+        ]
+      }
+    ],
+    "landmarkSurfaceCount": 4,
+    "baseSpace": "ground",
+    "foundationType": "ground",
+    "area": "浦西 · 外滩",
+    "singleView": {
+      "azimuth": 70,
+      "elevation": 12,
+      "distance": 159,
+      "targetHeight": 38.81,
+      "target": [
+        0.0,
+        38.81,
+        -0.0
+      ]
+    },
+    "osmSource": "https://www.openstreetmap.org/way/178407318"
+  },
+  {
+    "id": "peace",
+    "name": "和平饭店北楼 · 沙逊大厦",
+    "nameEn": "Sassoon House",
+    "description": "外滩南京东路转角的装饰艺术风格大厦，突出绿色铜皮金字塔顶、垂直收分、石材基座与层层方窗。",
+    "x": -543.572,
+    "z": -178.3,
+    "lon": 121.48449429,
+    "lat": 31.24110819,
+    "height": 77,
+    "sourceUrl": "https://www.shanghaimuseum.net/mu/frontend/pg/m/article/id/I00000700",
+    "osm": "r2376366",
+    "excludeOsmIds": [
+      "r2376366"
+    ],
+    "depth": 148.60642559982296,
+    "footprintYawDegrees": 1.163,
+    "view": {
+      "azimuth": 131,
+      "elevation": 14,
+      "distance": 165,
+      "targetHeight": 37.73,
+      "target": [
+        22.767,
+        37.73,
+        -0.563
+      ]
+    },
+    "foundation": "ground",
+    "file": "peace.glb",
+    "thumbnail": "peace-thumb.jpg",
+    "glb": "peace.glb",
+    "geometryBounds": {
+      "min": [
+        -71.264,
+        0.0,
+        -34.867
+      ],
+      "max": [
+        78.942,
+        77.0,
+        38.962
+      ]
+    },
+    "rotationY": 0,
+    "metersPerUnit": 1,
+    "localGroundY": 0.0,
+    "surveyAzimuth": 131,
+    "heightModel": 77.0,
+    "meshCount": 23,
+    "triangleCount": 137324,
+    "observedMaterialSlots": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "surfaces": [
+      {
+        "slot": 0,
+        "appearance": "暖褐色石材挂面",
+        "material": "STONE_赭褐花岗石",
+        "packedImages": [
+          "albedo-0-B7A48C.jpg",
+          "normal-0.png"
+        ]
+      },
+      {
+        "slot": 1,
+        "appearance": "铜绿屋面搭接",
+        "material": "COPPER_氧化绿铜皮",
+        "packedImages": [
+          "albedo-1-48776D.jpg",
+          "normal-1.png"
+        ]
+      },
+      {
+        "slot": 2,
+        "appearance": "深褐金属窗框和青灰玻璃",
+        "material": "GLASS_铜框青灰玻璃",
+        "packedImages": [
+          "albedo-2-536267.jpg",
+          "normal-2.png"
+        ]
+      },
+      {
+        "slot": 3,
+        "appearance": "浅灰色勒脚石",
+        "material": "BASE_深色石勒脚",
+        "packedImages": [
+          "albedo-3-8C8177.jpg",
+          "normal-3.png"
+        ]
+      }
+    ],
+    "landmarkSurfaceCount": 4,
+    "baseSpace": "ground",
+    "foundationType": "ground",
+    "area": "浦西 · 外滩",
+    "singleView": {
+      "azimuth": 131,
+      "elevation": 14,
+      "distance": 165,
+      "targetHeight": 37.73,
+      "target": [
+        22.767,
+        37.73,
+        -0.563
+      ]
+    },
+    "osmSource": "https://www.openstreetmap.org/relation/2376366"
+  },
+  {
+    "id": "waibaidu",
+    "name": "外白渡桥",
+    "nameEn": "Waibaidu Bridge",
+    "description": "跨苏州河的等跨双跨金属桁架，每跨上弦高度变化；以两端桥头、中央桥墩、铆接杆件、上部横向风撑和下部桥面组成，显示桥的两跨全长以及透空钢构。",
+    "x": -425.25,
+    "z": -644.55,
+    "lon": 121.48573628,
+    "lat": 31.24531357,
+    "height": 15.2,
+    "sourceUrl": "https://www.shhk.gov.cn/xwzx/002006/20190916/d01352cc-cf6f-4e80-a001-50367ee64319.html",
+    "osm": "w815631996",
+    "excludeOsmIds": [
+      "w815631996",
+      "w1318370642",
+      "w27498117"
+    ],
+    "depth": 20.074936122196082,
+    "footprintYawDegrees": -15.357,
+    "view": {
+      "azimuth": 113,
+      "elevation": 16,
+      "distance": 158,
+      "targetHeight": 6.23,
+      "target": [
+        0.0,
+        6.23,
+        -0.0
+      ]
+    },
+    "foundation": "bridge",
+    "file": "waibaidu.glb",
+    "thumbnail": "waibaidu-thumb.jpg",
+    "spanLength": 108.36946064274751,
+    "localDeckY": 5.9,
+    "glb": "waibaidu.glb",
+    "geometryBounds": {
+      "min": [
+        -23.222,
+        0.0,
+        -55.61
+      ],
+      "max": [
+        23.222,
+        14.85,
+        55.61
+      ]
+    },
+    "rotationY": 0,
+    "metersPerUnit": 1,
+    "localGroundY": 0.0,
+    "surveyAzimuth": 113,
+    "heightModel": 14.85,
+    "meshCount": 17,
+    "triangleCount": 14288,
+    "observedMaterialSlots": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "surfaces": [
+      {
+        "slot": 0,
+        "appearance": "灰绿色铆接钢板",
+        "material": "FINS_灰绿铆接钢板",
+        "packedImages": [
+          "albedo-0-748480.jpg",
+          "normal-0.png"
+        ]
+      },
+      {
+        "slot": 1,
+        "appearance": "风化深灰桥面",
+        "material": "BASE_桥面沥青",
+        "packedImages": [
+          "albedo-1-4A4B4C.jpg",
+          "normal-1.png"
+        ]
+      },
+      {
+        "slot": 2,
+        "appearance": "灰色桥墩花岗岩",
+        "material": "STONE_桥台及桥墩",
+        "packedImages": [
+          "albedo-2-ACA597.jpg",
+          "normal-2.png"
+        ]
+      },
+      {
+        "slot": 3,
+        "appearance": "旧金属护栏",
+        "material": "TRIM_铁栏杆与风撑",
+        "packedImages": [
+          "albedo-3-66746F.jpg",
+          "normal-3.png"
+        ]
+      }
+    ],
+    "landmarkSurfaceCount": 4,
+    "baseSpace": "water surface",
+    "foundationType": "bridge",
+    "area": "浦西 · 外滩",
+    "singleView": {
+      "azimuth": 113,
+      "elevation": 16,
+      "distance": 158,
+      "targetHeight": 6.23,
+      "target": [
+        0.0,
+        6.23,
+        -0.0
+      ]
+    },
+    "osmSource": "https://www.openstreetmap.org/way/815631996"
+  },
+  {
+    "id": "pearl",
+    "name": "东方明珠广播电视塔",
+    "nameEn": "Oriental Pearl Tower",
+    "description": "三根斜撑和粗柱承托大球、竖向串列的小球、中间最大高空观光球、上部太空舱和天线，玻璃球体与粗柱的相对尺度依实拍。",
+    "x": 482.25,
+    "z": -265.409,
+    "lon": 121.49526204,
+    "lat": 31.24189388,
+    "height": 468,
+    "sourceUrl": "https://english.shanghai.gov.cn/en-ScenicSpots/20231205/19a5f5184eca45728fd57a4d4c8efc61.html",
+    "osm": "w40778038",
+    "excludeOsmIds": [
+      "w40778038",
+      "w520990194",
+      "w520990195",
+      "w520990196",
+      "w524195833",
+      "w524195834",
+      "w524195835",
+      "w524195836",
+      "w524195837",
+      "w524195838",
+      "w524195839",
+      "w524195840",
+      "w524195841",
+      "w524195842",
+      "w524195843",
+      "w524195844",
+      "w524195845",
+      "w524195846",
+      "w524195848",
+      "w524195850",
+      "w524195852",
+      "w524195854",
+      "w524195857",
+      "w524195859",
+      "w524195861",
+      "w524195865",
+      "w524195868",
+      "w524195872",
+      "w524195873",
+      "w524195874",
+      "w524195875",
+      "w524195876",
+      "w524195877",
+      "w524195878",
+      "w524195879",
+      "w524195880",
+      "w524195881",
+      "w524195882",
+      "w524195883",
+      "w524195884",
+      "w524195885",
+      "w524195888",
+      "w524195893",
+      "w524195896",
+      "w524195899",
+      "w524195903",
+      "w524195907",
+      "w524195911",
+      "w524195914",
+      "w524270641",
+      "w524270642",
+      "w524270643",
+      "w524270644",
+      "w524270645",
+      "w525617218",
+      "w525617219",
+      "w525617220"
+    ],
+    "depth": 99.64153095288418,
+    "footprintYawDegrees": 50.0,
+    "view": {
+      "azimuth": 279,
+      "elevation": 10,
+      "distance": 845,
+      "targetHeight": 229.32,
+      "target": [
+        0.0,
+        229.32,
+        -0.0
+      ]
+    },
+    "foundation": "ground",
+    "file": "pearl.glb",
+    "thumbnail": "pearl-thumb.jpg",
+    "glb": "pearl.glb",
+    "geometryBounds": {
+      "min": [
+        -51.508,
+        0.0,
+        -48.804
+      ],
+      "max": [
+        34.894,
+        468.0,
+        42.281
+      ]
+    },
+    "rotationY": 0,
+    "metersPerUnit": 1,
+    "localGroundY": 0.0,
+    "surveyAzimuth": 279,
+    "heightModel": 468.0,
+    "meshCount": 30,
+    "triangleCount": 92996,
+    "observedMaterialSlots": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "surfaces": [
+      {
+        "slot": 0,
+        "appearance": "玫红紫色反射玻璃三角分格",
+        "material": "GLOBE_玫红镀膜玻璃",
+        "packedImages": [
+          "albedo-0-A84E79.jpg",
+          "normal-0.png"
+        ]
+      },
+      {
+        "slot": 1,
+        "appearance": "浅灰色混凝土竖柱",
+        "material": "STONE_清水混凝土筒与斜撑",
+        "packedImages": [
+          "albedo-1-C9C8C3.jpg",
+          "normal-1.png"
+        ]
+      },
+      {
+        "slot": 2,
+        "appearance": "近黑色观景窗带",
+        "material": "GLASS_观景层连续窗",
+        "packedImages": [
+          "albedo-2-455767.jpg",
+          "normal-2.png"
+        ]
+      },
+      {
+        "slot": 3,
+        "appearance": "银灰色天线金属",
+        "material": "TRIM_发射桅杆与球体骨架",
+        "packedImages": [
+          "albedo-3-AAB2B7.jpg",
+          "normal-3.png"
+        ]
+      }
+    ],
+    "landmarkSurfaceCount": 4,
+    "baseSpace": "ground",
+    "foundationType": "ground",
+    "area": "浦东 · 陆家嘴",
+    "singleView": {
+      "azimuth": 279,
+      "elevation": 10,
+      "distance": 845,
+      "targetHeight": 229.32,
+      "target": [
+        0.0,
+        229.32,
+        -0.0
+      ]
+    },
+    "osmSource": "https://www.openstreetmap.org/way/40778038"
+  },
+  {
+    "id": "jinmao",
+    "name": "金茂大厦",
+    "nameEn": "Jin Mao Tower",
+    "description": "八角形分段退台塔身、细密竖肋、仿塔檐的横向收边、层层后退的塔冠和天线。",
+    "x": 1066.675,
+    "z": 249.3,
+    "lon": 121.50139657,
+    "lat": 31.23725142,
+    "height": 420.5,
+    "sourceUrl": "https://www.som.com/projects/jin-mao-tower/",
+    "osm": "w376075961",
+    "excludeOsmIds": [
+      "w167061956",
+      "w167061957",
+      "w167061961",
+      "w188377486",
+      "w376016310",
+      "w376016312",
+      "w376075961",
+      "w524263611"
+    ],
+    "depth": 89.10000000000014,
+    "footprintYawDegrees": 0.0,
+    "view": {
+      "azimuth": 258,
+      "elevation": 12,
+      "distance": 748,
+      "targetHeight": 206.04,
+      "target": [
+        0.0,
+        206.04,
+        -0.0
+      ]
+    },
+    "foundation": "ground",
+    "file": "jinmao.glb",
+    "thumbnail": "jinmao-thumb.jpg",
+    "glb": "jinmao.glb",
+    "geometryBounds": {
+      "min": [
+        -35.525,
+        0.0,
+        -35.525
+      ],
+      "max": [
+        35.525,
+        420.5,
+        35.525
+      ]
+    },
+    "rotationY": 0,
+    "metersPerUnit": 1,
+    "localGroundY": 0.0,
+    "surveyAzimuth": 258,
+    "heightModel": 420.5,
+    "meshCount": 24,
+    "triangleCount": 38674,
+    "observedMaterialSlots": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "surfaces": [
+      {
+        "slot": 0,
+        "appearance": "银灰竖向金属肋",
+        "material": "FINS_凸出不锈钢肋",
+        "packedImages": [
+          "albedo-0-B8C6CD.jpg",
+          "normal-0.png"
+        ]
+      },
+      {
+        "slot": 1,
+        "appearance": "烟灰青色玻璃窗",
+        "material": "GLASS_深青灰玻璃",
+        "packedImages": [
+          "albedo-1-516E7B.jpg",
+          "normal-1.png"
+        ]
+      },
+      {
+        "slot": 2,
+        "appearance": "银灰檐边水平金属",
+        "material": "TRIM_退台飞檐",
+        "packedImages": [
+          "albedo-2-CCD2CC.jpg",
+          "normal-2.png"
+        ]
+      },
+      {
+        "slot": 3,
+        "appearance": "深灰花岗岩裙房",
+        "material": "BASE_裙房石材",
+        "packedImages": [
+          "albedo-3-777D80.jpg",
+          "normal-3.png"
+        ]
+      }
+    ],
+    "landmarkSurfaceCount": 4,
+    "baseSpace": "ground",
+    "foundationType": "ground",
+    "area": "浦东 · 陆家嘴",
+    "singleView": {
+      "azimuth": 258,
+      "elevation": 12,
+      "distance": 748,
+      "targetHeight": 206.04,
+      "target": [
+        0.0,
+        206.04,
+        -0.0
+      ]
+    },
+    "osmSource": "https://www.openstreetmap.org/way/376075961"
+  },
+  {
+    "id": "swfc",
+    "name": "上海环球金融中心",
+    "nameEn": "Shanghai World Financial Center",
+    "description": "两片斜向切削的方形高楼，塔顶标志性倒梯形透空洞与横梁；必须保留真实贯通的洞口。",
+    "x": 1223.3,
+    "z": 324.1,
+    "lon": 121.50304062,
+    "lat": 31.23657676,
+    "height": 492,
+    "sourceUrl": "https://www.kpf.com/project/shanghai-world-financial-center",
+    "osm": "w10691100",
+    "excludeOsmIds": [
+      "w10691100",
+      "w279942892",
+      "w279942893",
+      "w279942894",
+      "w279942895",
+      "w279942896",
+      "w279942897",
+      "w279942898",
+      "w279942899",
+      "w279942900",
+      "w279942901",
+      "w279942902",
+      "w279942903"
+    ],
+    "depth": 84.78518613636783,
+    "footprintYawDegrees": -40.0,
+    "view": {
+      "azimuth": 309,
+      "elevation": 12,
+      "distance": 870,
+      "targetHeight": 241.08,
+      "target": [
+        0.0,
+        241.08,
+        -0.0
+      ]
+    },
+    "foundation": "ground",
+    "file": "swfc.glb",
+    "thumbnail": "swfc-thumb.jpg",
+    "glb": "swfc.glb",
+    "geometryBounds": {
+      "min": [
+        -36.964,
+        -0.01,
+        -37.704
+      ],
+      "max": [
+        36.964,
+        492.056,
+        37.704
+      ]
+    },
+    "rotationY": 0,
+    "metersPerUnit": 1,
+    "localGroundY": -0.010314127430319786,
+    "surveyAzimuth": 309,
+    "heightModel": 492.066,
+    "meshCount": 10,
+    "triangleCount": 54152,
+    "observedMaterialSlots": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "surfaces": [
+      {
+        "slot": 0,
+        "appearance": "灰蓝反射玻璃",
+        "material": "GLASS_冰蓝玻璃幕墙",
+        "packedImages": [
+          "albedo-0-4D839F.jpg",
+          "normal-0.png"
+        ]
+      },
+      {
+        "slot": 1,
+        "appearance": "银色对角线金属折边",
+        "material": "FINS_对角边框",
+        "packedImages": [
+          "albedo-1-C8D4D7.jpg",
+          "normal-1.png"
+        ]
+      },
+      {
+        "slot": 2,
+        "appearance": "暗银洞内衬板",
+        "material": "SKIN_开口内壁铝板",
+        "packedImages": [
+          "albedo-2-929D9F.jpg",
+          "normal-2.png"
+        ]
+      },
+      {
+        "slot": 3,
+        "appearance": "花岗岩裙房石材",
+        "material": "BASE_入口石材",
+        "packedImages": [
+          "albedo-3-858989.jpg",
+          "normal-3.png"
+        ]
+      }
+    ],
+    "landmarkSurfaceCount": 4,
+    "baseSpace": "ground",
+    "foundationType": "ground",
+    "area": "浦东 · 陆家嘴",
+    "singleView": {
+      "azimuth": 309,
+      "elevation": 12,
+      "distance": 870,
+      "targetHeight": 241.08,
+      "target": [
+        0.0,
+        241.08,
+        -0.0
+      ]
+    },
+    "osmSource": "https://www.openstreetmap.org/way/10691100"
+  },
+  {
+    "id": "tower",
+    "name": "上海中心大厦",
+    "nameEn": "Shanghai Tower",
+    "description": "圆润三角平面螺旋旋转并逐层收窄，双层玻璃幕墙、顶部不对称的开放式塔冠和竖向接缝。",
+    "x": 1054.669,
+    "z": 437.415,
+    "lon": 121.50127055,
+    "lat": 31.2355547,
+    "height": 632,
+    "sourceUrl": "https://www.gensler.com/projects/shanghai-tower",
+    "osm": "w165792123",
+    "excludeOsmIds": [
+      "r21824254",
+      "r21824349",
+      "w1573412411",
+      "w1573412412",
+      "w1573412413",
+      "w1573412414",
+      "w1573412415",
+      "w1573423824",
+      "w1573423825",
+      "w1573423826",
+      "w1573425008",
+      "w1573425009",
+      "w1573432465",
+      "w1573437671",
+      "w1573438273",
+      "w165792123",
+      "w376023554"
+    ],
+    "depth": 102.80000000000007,
+    "footprintYawDegrees": 0.0,
+    "view": {
+      "azimuth": 321,
+      "elevation": 14,
+      "distance": 1120,
+      "targetHeight": 309.68,
+      "target": [
+        0.0,
+        309.68,
+        -0.0
+      ]
+    },
+    "foundation": "ground",
+    "file": "tower.glb",
+    "thumbnail": "tower-thumb.jpg",
+    "glb": "tower.glb",
+    "geometryBounds": {
+      "min": [
+        -50.009,
+        -0.06,
+        -53.126
+      ],
+      "max": [
+        50.382,
+        632.086,
+        40.745
+      ]
+    },
+    "rotationY": 0,
+    "metersPerUnit": 1,
+    "localGroundY": -0.06038109213113785,
+    "surveyAzimuth": 321,
+    "heightModel": 632.147,
+    "meshCount": 17,
+    "triangleCount": 96416,
+    "observedMaterialSlots": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "surfaces": [
+      {
+        "slot": 0,
+        "appearance": "天青色外层幕墙玻璃",
+        "material": "GLASS_天青外幕墙",
+        "packedImages": [
+          "albedo-0-78A0AE.jpg",
+          "normal-0.png"
+        ]
+      },
+      {
+        "slot": 1,
+        "appearance": "银灰细竖梃",
+        "material": "FINS_银灰外皮竖梃",
+        "packedImages": [
+          "albedo-1-A9B4B4.jpg",
+          "normal-1.png"
+        ]
+      },
+      {
+        "slot": 2,
+        "appearance": "内层深灰蓝玻璃",
+        "material": "GLASS_深灰蓝内筒",
+        "packedImages": [
+          "albedo-2-496572.jpg",
+          "normal-2.png"
+        ]
+      },
+      {
+        "slot": 3,
+        "appearance": "雾银色冠部收边",
+        "material": "TRIM_雾银塔冠",
+        "packedImages": [
+          "albedo-3-BCC5C6.jpg",
+          "normal-3.png"
+        ]
+      }
+    ],
+    "landmarkSurfaceCount": 4,
+    "baseSpace": "ground",
+    "foundationType": "ground",
+    "area": "浦东 · 陆家嘴",
+    "singleView": {
+      "azimuth": 321,
+      "elevation": 14,
+      "distance": 1120,
+      "targetHeight": 309.68,
+      "target": [
+        0.0,
+        309.68,
+        -0.0
+      ]
+    },
+    "osmSource": "https://www.openstreetmap.org/way/165792123"
+  }
+]

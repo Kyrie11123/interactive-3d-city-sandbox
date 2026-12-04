@@ -1,0 +1,24 @@
+<div id="sh-experience" hidden>
+  <main id="sh-stage" aria-label="上海外滩三维城市沙盘"><canvas id="sh-canvas" tabindex="0" aria-label="上海沙盘，拖动平移，右键环绕，滚轮缩放"></canvas></main>
+  <header class="sh-header">
+    <button type="button" class="sh-brand atlas-opener" aria-label="切换城市，当前上海" aria-haspopup="dialog"><b class="sh-seal">沪</b><span><strong>上海外滩</strong><small>上海城市沙盘 ﹀</small></span></button>
+    <nav class="sh-cameras" aria-label="上海取景"><button data-sh-view="bund">外滩全景</button><button data-sh-view="promenade">万国建筑群</button><button data-sh-view="lujiazui">陆家嘴</button><select id="sh-camera" aria-label="更多上海机位"><option value="">更多取景</option><option value="bridge">外白渡桥</option><option value="birdwater">黄浦江 · 江鸥掠岸</option><option value="people">人民广场</option><option value="city">中心城区</option></select></nav>
+    <div class="sh-actions"><button id="sh-night" title="切换昼夜"><svg class="icon"><use href="#i-night"/></svg><span>夜景</span></button><button id="sh-tour" aria-pressed="false" title="自动导览"><svg class="icon"><use href="#i-play"/></svg><span>导览</span></button><button id="sh-layers" aria-expanded="false" aria-controls="sh-settings" title="图层与资料"><svg class="icon"><use href="#i-layers"/></svg><span>图层</span></button><button id="sh-hide" aria-label="收起控件"><svg class="icon"><use href="#i-hide"/></svg></button></div>
+  </header>
+  <div class="sh-left">
+    <button id="sh-index" aria-controls="sh-directory" aria-expanded="false">地标索引 ﹀</button>
+    <section id="sh-directory" class="sh-panel" hidden><input id="sh-search" aria-label="搜索上海地标" placeholder="搜索地标或别名" type="search"><div id="sh-list"></div></section>
+  </div>
+  <div id="sh-navigation" class="sh-segment" aria-label="拖动方式"><button data-sh-drag="pan" aria-pressed="true">平移</button><button data-sh-drag="orbit" aria-pressed="false">环绕</button></div>
+  <section id="sh-settings" class="sh-panel" hidden>
+    <div class="sh-panel-head"><h2>图层与资料</h2><button data-sh-close="settings" aria-label="关闭设置">×</button></div>
+    <div class="sh-segment"><button data-sh-style="material" aria-pressed="true">材质</button><button data-sh-style="clay" aria-pressed="false">景观白模</button></div>
+    <div id="sh-switches"></div><details><summary>操作与数据来源</summary><p>鼠标左键或单指拖动平移，右键拖动环绕，滚轮或双指缩放。近看建筑可打开单体环绕。</p><p><a href="https://github.com/Kyrie11123/interactive-3d-city-sandbox" target="_blank" rel="noopener">项目源码</a> · <a href="https://github.com/Kyrie11123/interactive-3d-city-sandbox/blob/main/LICENSE" target="_blank" rel="noopener">软件许可（AGPL-3.0-only）</a></p>
+<p id="sh-source-stats"></p><p><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap 贡献者 · ODbL</a></p><div id="sh-source-links"></div></details>
+  </section>
+  <aside id="sh-info" class="sh-panel" hidden><div class="sh-panel-head"><small id="sh-area"></small><button data-sh-close="info" aria-label="关闭地标信息">×</button></div><h2 id="sh-name"></h2><p id="sh-description"></p><div class="sh-buttons"><button id="sh-single">单体环绕</button><button id="sh-file">建筑档案</button><button id="sh-home">返回外滩</button></div></aside>
+  <div id="sh-zoom" class="sh-panel"><button aria-label="放大上海地图" id="sh-in">＋</button><button aria-label="缩小上海地图" id="sh-out">−</button></div>
+  <div id="sh-score" class="sh-panel" hidden><button id="sh-play" aria-label="暂停灯光秀">暂停</button><label for="sh-seek">浦江灯光秀</label><input id="sh-seek" type="range" min="0" max="47.95" step=".1" value="0" aria-label="浦江灯光秀进度"></div>
+  <button id="sh-restore" hidden>显示控件</button><div id="sh-status" role="status"></div>
+  <dialog id="sh-archive" class="atlas-dialog"><div class="sh-panel-head"><div><small id="sh-archive-area"></small><h2 id="sh-archive-name"></h2></div><button data-sh-close="archive" aria-label="关闭建筑档案">×</button></div><p id="sh-archive-desc"></p><div id="sh-media"></div><a id="sh-primary" target="_blank" rel="noopener">建筑资料 ↗</a></dialog>
+</div>

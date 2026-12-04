@@ -1,0 +1,53 @@
+<div id="hz-experience" hidden>
+  <main id="hz-stage" aria-label="杭州城区、山林与水系三维地图">
+    <canvas id="hz-canvas" tabindex="0" aria-label="杭州沙盘，拖动平移，右键环绕，滚轮缩放"></canvas>
+  </main>
+  <header class="hz-header">
+    <button class="hz-brand atlas-opener" type="button" aria-label="切换城市，当前杭州" aria-haspopup="dialog">
+      <span class="hz-seal" aria-hidden="true">杭</span>
+      <span><strong>杭州城市沙盘</strong><small>浙江 · 杭州 <b aria-hidden="true">⌄</b></small></span>
+    </button>
+    <nav class="hz-cameras" aria-label="杭州取景">
+      <button data-hz-view="overview" aria-pressed="true">两岸全景</button><button data-hz-view="westlake" aria-pressed="false">西湖</button><button data-hz-view="river" aria-pressed="false">钱塘江面</button><button data-hz-view="olympic" aria-pressed="false">奥体滨水</button><select id="hz-regions" aria-label="杭州都会区与片区取景"><option value="">跨区取景</option></select>
+    </nav>
+    <div class="hz-actions"><button id="hz-night" title="切换昼夜" aria-pressed="false"><svg class="icon"><use href="#i-night"/></svg><span>夜景</span></button><button id="hz-tour" title="自动导览" aria-pressed="false"><svg class="icon"><use href="#i-play"/></svg><span>导览</span></button><button id="hz-layers" aria-controls="hz-settings" aria-expanded="false" aria-label="图层与来源" title="图层与来源"><svg class="icon"><use href="#i-layers"/></svg><span>图层与来源</span></button><button id="hz-hide" title="收起控件" aria-label="收起控件"><svg class="icon"><use href="#i-hide"/></svg></button></div>
+  </header>
+  <nav id="hz-navigation" class="drag-navigation" aria-label="拖动方式"><button type="button" data-drag-mode="pan" aria-pressed="true" title="拖动地图平移，右键环绕">平移</button><button type="button" data-drag-mode="orbit" aria-pressed="false" title="拖动环绕，右键平移">环绕</button></nav>
+  <section id="hz-score" aria-label="全城灯光秀播放控制" hidden>
+    <button type="button" id="hz-score-play" aria-label="暂停灯光秀">暂停</button>
+    <div class="hz-score-track"><label for="hz-score-seek" id="hz-score-title">潮起钱塘</label><input id="hz-score-seek" type="range" min="0" max="47.95" step=".05" value="0" aria-label="灯光秀进度"></div>
+    <output id="hz-score-time" for="hz-score-seek">00 / 48 s</output>
+  </section>
+  <div class="hz-left">
+    <button id="hz-index" class="hz-tab" aria-controls="hz-directory" aria-expanded="false"><svg class="icon"><use href="#i-index"/></svg> 地点索引 <span aria-hidden="true">⌄</span></button>
+    <section id="hz-directory" class="hz-panel" aria-label="杭州地标索引" hidden><input id="hz-search" type="search" placeholder="搜索地标或片区" aria-label="搜索杭州地标"><div id="hz-list"></div></section>
+  </div>
+  <section id="hz-settings" class="hz-panel" aria-label="杭州图层与数据" hidden>
+    <div class="hz-panel-head"><h2>地图设置</h2><button id="hz-close-settings" aria-label="关闭设置">×</button></div>
+    <div class="hz-looks"><button data-hz-style="material" aria-pressed="true">材质</button><button data-hz-style="clay" aria-pressed="false">景观白模</button></div>
+    <div id="hz-switches"></div>
+<p><a href="https://github.com/Kyrie11123/interactive-3d-city-sandbox" target="_blank" rel="noopener">项目源码</a> · <a href="https://github.com/Kyrie11123/interactive-3d-city-sandbox/blob/main/LICENSE" target="_blank" rel="noopener">软件许可（AGPL-3.0-only）</a></p>
+    <p><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors · ODbL</a></p>
+    <p><a href="https://registry.opendata.aws/sentinel-2-l2a-cogs/" target="_blank" rel="noopener">地表影像 · Modified Copernicus Sentinel-2 data 2025–2026</a><br><a href="https://esa-worldcover.org/" target="_blank" rel="noopener">土地覆盖 · ESA WorldCover 2021</a></p>
+    <p><a href="https://doi.org/10.6084/m9.figshare.27992417.v2" target="_blank" rel="noopener">CMAB · 建筑屋顶与高度估算</a><br><a href="https://doi.org/10.5281/zenodo.7923866" target="_blank" rel="noopener">CNBH 2020 · 10 米建筑高度估算</a></p>
+    <details><summary>操作与地形资料</summary><p>左键或单指拖动地图平移。选择“环绕”可绕当前位置观察，也可右键拖动环绕。滚轮或双指捏合可缩放。在片区菜单中可进入街道、园路和溪谷近景。</p><p id="hz-data-notes"></p><p>草地、林下、石材及路面摄影纹理由 <a href="https://polyhaven.com/license" target="_blank" rel="noopener">Poly Haven（CC0）</a> 提供。</p></details>
+  </section>
+  <aside id="hz-info" class="hz-panel" aria-label="当前地标" hidden>
+    <div class="hz-panel-head"><small id="hz-area"></small><button id="hz-close-info" aria-label="关闭地标信息">×</button></div>
+    <h2 id="hz-name"></h2><p id="hz-description"></p>
+    <div class="hz-info-actions"><button id="hz-isolate">单体环绕</button><button id="hz-stones" hidden>三塔全景</button><button id="hz-file">建筑档案</button><button id="hz-back">返回全景</button></div>
+  </aside>
+  <div id="hz-zoom"><button id="hz-in" aria-label="放大地图">＋</button><button id="hz-out" aria-label="缩小地图">−</button></div>
+  <button id="hz-restore" class="hz-tab" hidden>显示控件</button>
+  <div id="hz-status" role="status" aria-live="polite"></div>
+</div>
+<dialog id="atlas-chooser" class="atlas-dialog">
+  <div class="hz-panel-head"><h2>切换城市</h2><button data-close="atlas-chooser" aria-label="关闭城市选择">×</button></div>
+  <button class="atlas-city" data-to-city="shanghai"><span class="city-symbol sh-symbol">沪</span><span><strong>上海</strong><small>外滩 · 苏州河 · 陆家嘴</small></span><span class="atlas-tick" aria-hidden="true">✓</span></button>
+  <button class="atlas-city" data-to-city="hangzhou"><span class="city-symbol hz-symbol">杭</span><span><strong>杭州</strong><small>西湖 · 运河 · 钱塘江</small></span><span class="atlas-tick" aria-hidden="true">✓</span></button>
+  <button class="atlas-city" data-to-city="shenzhen"><span class="city-symbol sz-symbol">深</span><span><strong>深圳</strong><small>南山 · 深圳湾</small></span><span class="atlas-tick" aria-hidden="true">✓</span></button>
+</dialog>
+<dialog id="hz-archive" class="atlas-dialog">
+  <div class="hz-panel-head"><div><small id="hz-archive-area"></small><h2 id="hz-archive-name"></h2></div><button data-close="hz-archive" aria-label="关闭建筑档案">×</button></div>
+  <p id="hz-archive-desc"></p><div id="hz-archive-media"></div><a id="hz-archive-source" target="_blank" rel="noopener">建筑参考资料 ↗</a>
+</dialog>

@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f7f7f1">
+<title>深圳南山城市沙盘</title>
+<style>
+:root{color-scheme:light;--paper:#fbfbf6;--ink:#17302d;--soft:#546661;--line:#d6ded5;--accent:#086358;--pale:#e8f0e7;--shadow:0 8px 26px #1b363219,0 1px 3px #1b363216;--margin:22px;--hdr:64px;font-family:"Microsoft YaHei UI","PingFang SC","Noto Sans SC","Segoe UI",sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#dce5df;color:var(--ink)}
+body{font-size:14px;-webkit-tap-highlight-color:transparent}
+button,input{font:inherit;color:inherit}
+button{border:0;background:transparent;cursor:pointer;touch-action:manipulation}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #158f7e;outline-offset:3px}
+button:disabled{opacity:.45;cursor:not-allowed}
+[hidden]{display:none!important}
+svg.icon{flex:0 0 auto;width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;pointer-events:none;vertical-align:middle}
+.sprite{position:absolute;width:0;height:0;overflow:hidden;pointer-events:none}
+#stage{position:absolute;inset:0;overflow:hidden;background:linear-gradient(165deg,#d6e4e1,#c4d6cd)}
+#stage canvas{display:block;width:100%;height:100%;touch-action:none}
+#map-labels{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+#map-labels>button{pointer-events:auto}
+.topbar{height:var(--hdr);position:absolute;inset:0 0 auto;z-index:12;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:0 var(--margin);background:var(--paper);border-bottom:1px solid #c5d0c7;box-shadow:0 1px 8px #203e3910}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.brand-mark{display:grid;place-items:center;width:38px;height:38px;border-radius:9px;background:var(--accent);color:#f0f4e7}
+.brand-mark svg{width:27px;height:27px}
+.brand h1{font-size:20px;letter-spacing:.04em;line-height:1.2;margin:0;font-weight:700;white-space:nowrap}
+.city-name{display:block;font-size:10px;letter-spacing:.1em;color:var(--soft);line-height:1.4;margin-top:3px}
+.view-switch{display:flex;align-items:center;gap:2px;border:1px solid var(--line);background:#edf0e9;border-radius:11px;padding:3px}
+.view-switch button{display:flex;gap:6px;align-items:center;justify-content:center;white-space:nowrap;font-size:12px;font-weight:600;color:var(--soft);min-height:33px;padding:0 14px;border-radius:7px}
+.view-switch button[aria-pressed="true"]{color:var(--accent);background:#fff;box-shadow:0 1px 4px #18393022}
+.view-switch button:hover,.button-soft:hover,.icon-btn:hover,.tool-btn:hover,.catalog-open:hover,.icon-flat:hover{color:var(--accent);background:var(--pale)}
+.view-switch button .icon{width:15px;height:15px}
+.head-actions,.button-soft,.tour,.catalog-open{display:flex;align-items:center;gap:8px}
+.head-actions{gap:8px}
+.button-soft,.tour,.catalog-open{justify-content:center;padding:0 13px;height:37px;border-radius:9px;font-size:13px;font-weight:650;white-space:nowrap}
+.button-soft{border:1px solid var(--line);background:transparent}
+.button-soft[aria-expanded="true"]{color:var(--accent);background:var(--pale);border-color:#9fbaac}
+.tour{background:var(--accent);color:#fffef2;border:1px solid var(--accent);min-width:83px}
+.tour:hover{background:#084d45}
+.tour .icon{width:16px;height:16px}
+.icon-btn,.icon-flat{display:grid;place-items:center}
+.icon-btn{height:37px;width:37px;border:1px solid var(--line);border-radius:9px}
+.icon-flat{width:29px;height:29px;border-radius:6px;color:var(--soft)}
+.surface{border-radius:14px;border:1px solid #c5d1c8;background:var(--paper);box-shadow:var(--shadow)}
+.catalog,.catalog-open,.settings{position:absolute;top:calc(var(--hdr) + 16px);z-index:11}
+.catalog{left:var(--margin);width:265px;overflow:hidden;display:flex;flex-direction:column;max-height:calc(100% - var(--hdr) - 118px)}
+.panel-head{display:flex;align-items:center;justify-content:space-between;padding:14px 14px 8px 17px;gap:8px}
+.panel-head h2{margin:0;font-size:15px;letter-spacing:.025em}
+.panel-title{display:flex;align-items:center;gap:7px}
+.entry-count{background:#e9ede4;border-radius:5px;color:#465d55;font:600 10px/17px "Segoe UI","Microsoft YaHei",sans-serif;text-align:center;padding:0 5px;font-variant-numeric:tabular-nums}
+.search-wrap{position:relative;display:flex;gap:8px;align-items:center;margin:0 13px 10px;padding:0 10px;height:37px;border-radius:8px;background:#f1f3ec;border:1px solid #d4ded2;color:#63766b}
+.search-wrap:focus-within{border-color:#298475;box-shadow:0 0 0 2px #29847522}
+.search-wrap>.icon{width:15px;height:15px}
+.search-wrap input{min-width:0;width:100%;height:33px;outline:none;border:0;background:transparent;font-size:12px}
+.search-wrap input:focus-visible{outline:none}
+.search-wrap input::-webkit-search-cancel-button{display:none}
+.search-wrap input::placeholder{color:#66756e}
+.search-key{border:1px solid #d1d9cf;border-radius:4px;color:#657369;min-width:17px;height:18px;font:11px/16px "Segoe UI",sans-serif;text-align:center}
+.clear-search{flex-shrink:0;width:21px;height:22px}
+.clear-search .icon{width:13px;height:13px}
+.place-list{overflow:auto;overscroll-behavior:contain;max-height:min(38vh,292px);scrollbar-color:#b6c6b8 transparent;scrollbar-width:thin;padding:0 8px 8px}
+.place-row{position:relative;display:flex;align-items:center;text-align:left;gap:9px;width:100%;min-height:43px;padding:7px 9px;border-radius:7px}
+.place-row:hover{background:#eef2e8}
+.place-row[aria-pressed="true"]{background:#dfede2;color:#064f45}
+.row-icon{height:27px;width:27px;border-radius:7px;background:#e9ede5;color:#5b7064;display:grid;place-items:center;flex-shrink:0}
+.row-icon .icon{width:15px;height:15px}
+.place-row.featured .row-icon,.place-row[aria-pressed="true"] .row-icon{background:#cde4d6;color:#086252}
+.row-main{min-width:0;display:flex;flex-direction:column;gap:2px;flex:1}
+.row-name{font-size:12.5px;font-weight:600;line-height:1.45}
+.row-area{font-size:10px;color:var(--soft);line-height:1.35}
+.row-kind{font-size:10px;white-space:nowrap;color:#52665c}
+.place-row.featured .row-kind{color:#075a4b;background:#dbeadd;border-radius:4px;padding:2px 5px}
+.empty-list{margin:8px 6px 12px;padding:0 4px;color:var(--soft);font-size:12px}
+.catalog-open{left:var(--margin);height:37px}
+.settings{right:var(--margin);width:241px;padding-bottom:10px;max-height:calc(100% - var(--hdr) - 35px);overflow:auto;overscroll-behavior:contain}
+.settings .panel-head{padding-bottom:5px}
+.setting-title{margin:7px 17px 6px;font-size:11px;line-height:1.4;font-weight:600;color:var(--soft)}
+.light-switch{display:flex;margin:0 15px 12px;background:#edf1e8;border-radius:8px;padding:3px}
+.light-switch button{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;font-size:12px;color:#53675e;height:30px;border-radius:6px}
+.light-switch button .icon{width:15px;height:15px}
+.light-switch button[aria-pressed="true"]{background:white;color:var(--accent);box-shadow:0 1px 3px #1c352321;font-weight:700}
+.layer-row{display:flex;align-items:center;gap:9px;padding:5px 17px;cursor:pointer;min-height:34px}
+.layer-row:hover{background:#edf2ea}
+.layer-row>.icon{width:16px;height:16px;color:#63786b}
+.layer-row span:nth-child(2){flex:1;font-size:12px}
+.layer-row input{width:29px;height:17px;cursor:pointer;appearance:none;background:#bec7bc;border-radius:99px;position:relative;margin:0;transition:background .12s}
+.layer-row input:before{content:"";position:absolute;left:3px;top:3px;width:11px;height:11px;border-radius:100%;background:white;box-shadow:0 1px 2px #25463c34;transition:transform .12s}
+.layer-row input:checked{background:var(--accent)}
+.layer-row input:checked:before{transform:translateX(12px)}
+.tools{position:absolute;z-index:5;right:var(--margin);bottom:63px;display:flex;align-items:center;flex-direction:column;gap:9px}
+.tool-stack{display:flex;flex-direction:column;padding:3px;border-radius:11px}
+.tool-btn{width:34px;height:35px;display:grid;place-items:center;border-radius:7px;color:#3b554b}
+.tool-btn+.tool-btn{position:relative}
+.tool-btn+.tool-btn:before{content:"";position:absolute;top:0;left:7px;right:7px;height:1px;background:var(--line)}
+.compass{display:flex;width:45px;height:58px;flex-direction:column;align-items:center;justify-content:center;gap:1px;color:var(--accent)}
+.compass span{font:700 10px/12px "Segoe UI",sans-serif}
+#compass-needle{width:22px;height:27px;display:block;transition:transform .08s linear;transform-origin:50% 50%}
+.place-info{position:absolute;left:var(--margin);bottom:64px;z-index:6;width:min(344px,calc(100% - 104px));padding:13px 15px 14px;border-left:3px solid var(--accent)}
+.info-meta{margin-bottom:4px;display:flex;align-items:center;gap:7px;color:var(--accent);font-size:10px;font-weight:650;line-height:1.4}
+.info-meta span+span:not(:empty):before{content:"·";margin-right:7px;color:#829588}
+.place-info h2{font-size:19px;line-height:1.45;font-weight:700;margin:0 22px 2px 0}
+.place-info p{font-size:12px;line-height:1.65;color:var(--soft);margin:0;max-height:8em;overflow:auto}
+.place-info .icon-flat{position:absolute;right:7px;top:7px}
+.lookouts{display:flex;flex-wrap:wrap;gap:5px;padding:9px 12px 11px;border-top:1px solid var(--line)}
+.lookouts button{border-radius:5px;padding:5px 8px;background:#eaf1e9;color:#385d4e;font-size:11px}
+.lookouts button:hover,.lookouts button:focus-visible{background:#d3e5d8}
+.landmark-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px}
+.landmark-actions button,.landmark-actions select{border:1px solid #adc4b8;border-radius:6px;color:var(--accent);background:#f0f6ee;font-family:inherit;font-size:12px;font-weight:600;line-height:1.3;padding:6px 9px;cursor:pointer;max-width:58%}
+.map-footer{z-index:4;position:absolute;bottom:0;left:0;right:0;display:flex;align-items:flex-end;justify-content:space-between;padding:12px var(--margin) max(10px,env(safe-area-inset-bottom));pointer-events:none;background:linear-gradient(transparent,#f4f8eead)}
+.scale-box{display:flex;flex-direction:column;align-items:center;gap:3px;color:#183c34;line-height:1;font:600 10px "Segoe UI","Microsoft YaHei",sans-serif;text-shadow:0 1px 2px white}
+.scale-line{width:80px;border:solid #254d42;border-width:0 1.5px 1.5px;height:5px;filter:drop-shadow(0 1px 1px #fff)}
+.restore{position:absolute;left:auto;right:var(--margin);top:15px;z-index:15}
+.map-help{margin:8px 15px 0;padding:8px 0 0;border-top:1px solid var(--line);color:var(--soft);font-size:11px;line-height:1.7}
+.map-help summary{cursor:pointer;color:var(--ink);font-size:12px;font-weight:650}
+.map-help p{margin:6px 0}
+.map-help a{color:var(--accent)}
+#map-status{position:absolute;left:50%;bottom:55px;transform:translateX(-50%);z-index:8;background:#f8fbf3f2;color:#174638;padding:9px 14px;border:1px solid #c1d2c3;border-radius:8px;font-size:12px;max-width:80vw;box-shadow:var(--shadow);text-align:center}
+#map-status:empty{display:none}
+body.immersive .topbar,body.immersive .catalog,body.immersive .catalog-open:not(.restore),body.immersive .settings,body.immersive .tools,body.immersive .place-info,body.immersive .scale-box{display:none!important}
+body.immersive .map-footer{display:none}
+body[data-light="dusk"] .map-footer{background:linear-gradient(transparent,#132a2b77)}
+body[data-light="dusk"] .scale-box{color:white;text-shadow:0 1px 3px #18302e}
+body[data-light="dusk"] .scale-line{border-color:white;filter:drop-shadow(0 1px 1px #16342e)}
+@media(min-width:950px){.topbar{display:grid;grid-template-columns:1fr auto 1fr}.head-actions{justify-self:end}}
+@media(max-width:850px){:root{--margin:14px;--hdr:58px}.topbar{gap:8px}.brand{gap:8px}.brand h1{font-size:17px}.brand-mark{width:33px;height:33px}.view-switch button{padding:0 9px}.button-soft,.tour{padding:0 10px}.head-actions{gap:5px}.city-name{font-size:9px}}
+@media(max-width:680px){:root{--margin:10px;--hdr:54px}.topbar{padding:0 10px}.brand-mark{width:31px;height:31px;border-radius:7px}.brand-mark svg{width:22px;height:22px}.brand h1{font-size:16px}.city-name{display:none}.head-actions{gap:4px}.button-soft,.tour,.icon-btn{height:33px;border-radius:7px}.tour{min-width:64px}.button-soft,.tour{padding:0 8px;font-size:12px;gap:4px}.head-actions .icon-btn{width:31px}.head-actions .icon-btn .icon{width:16px;height:16px}.view-switch{position:fixed;bottom:calc(37px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);box-shadow:var(--shadow);background:var(--paper);z-index:7;gap:1px}.view-switch button{min-height:34px;padding:0 11px}.catalog,.catalog-open,.settings{top:calc(var(--hdr) + 9px)}.catalog{width:min(285px,calc(100% - 64px));max-height:calc(100% - 205px)}.place-list{max-height:34vh}.catalog-open{padding:0 10px;height:33px;font-size:12px}.tools{bottom:98px;gap:5px}.tool-btn{height:32px;width:31px}.compass{width:39px;height:48px}.compass svg{max-height:23px}.place-info{bottom:99px;width:min(320px,calc(100% - 69px));padding:9px 12px}.place-info h2{font-size:16px}.place-info p{font-size:11px;max-height:4.8em}.info-meta{margin-bottom:0}.map-footer{padding-bottom:max(8px,env(safe-area-inset-bottom))}.settings{max-height:calc(100% - 150px);overflow:auto}.restore{top:10px}#map-status{bottom:89px;max-width:80vw}}
+@media(max-width:360px){.brand{gap:6px}.brand h1{font-size:14px}.brand-mark{width:27px;height:27px}.head-actions{gap:3px}.head-actions .button-soft span{display:none}.tour{min-width:57px}}
+@media(max-height:575px) and (min-width:681px){.catalog{max-height:calc(100% - 150px)}.place-list{max-height:26vh}.place-info{left:calc(var(--margin) + 279px);width:255px;bottom:44px}.tools{bottom:44px;gap:4px}.settings{max-height:calc(100% - 97px);overflow:auto}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
+#reference-view{width:min(1020px,94vw);max-height:90dvh;overflow:auto;background:#f8faf4;color:#203e34;border:1px solid #8fa99c;border-radius:12px;padding:0;box-shadow:0 16px 80px #142f2c66}
+.reference-tabs{display:flex;gap:4px;padding:8px 16px 0}
+.reference-tabs button{font-size:13px;font-weight:600;color:#3d594e;border-radius:6px;padding:7px 13px}
+.reference-tabs button[aria-selected="true"]{background:#155247;color:white}
+.reference-tabs button:focus-visible{outline:2px solid #2a806e;outline-offset:2px}
+#material-panel figure{display:grid;grid-template-columns:minmax(0,min(65dvh,68%)) minmax(0,1fr);gap:24px;align-items:start}
+#material-panel img{max-height:65dvh;object-fit:contain;object-position:left top}
+#material-panel h3{font-size:14px;margin:4px 0 12px}#material-labels{list-style:none;padding:0;margin:0;display:grid;gap:10px;color:#2b493d;font-size:13px}
+#material-labels li{display:flex;align-items:baseline;gap:8px}#material-labels small{color:#657a6f;font-size:11px;white-space:nowrap}
+@media(max-width:680px){#material-panel figure{grid-template-columns:1fr;gap:8px}#material-panel img{max-height:48dvh;object-position:center}#material-labels{grid-template-columns:1fr 1fr;gap:8px;font-size:12px}#material-panel h3{margin-bottom:8px}}
+#reference-view::backdrop{background:#142b2bd1}
+#reference-view .reference-head{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid var(--line)}
+#reference-view h2{font-size:18px;margin:0}#reference-view figure{margin:0;padding:12px 16px 16px}#reference-view img{display:block;width:100%;height:auto;border-radius:4px}
+#material-credit{margin-top:20px;color:#5a7265;font-size:11px;line-height:1.65}#material-credit a{color:#176353;text-underline-offset:2px}
+#reference-caption{display:flex;flex-wrap:wrap;gap:.45em;font-size:12px;line-height:1.65;margin:10px 0 0;color:#435b52}
+#reference-caption a,.photo-credits a{color:#176353;text-underline-offset:2px}
+.photo-credits{margin:8px 14px 12px;padding-left:14px;font-size:11px;color:#40584e}
+@media(max-width:680px){#reference-view figure{padding:8px}#reference-view .reference-head{padding:10px}.landmark-actions{gap:5px}.landmark-actions select{max-width:52%}}
+body[data-light="night"]{color-scheme:dark;--paper:#162632;--ink:#edf4f3;--soft:#b0c5c9;--line:#3a525e;--accent:#8fddda;--pale:#27404a;--shadow:0 8px 28px #020b1455}
+body[data-light="night"] .topbar,body[data-light="night"] .surface,body[data-light="night"] .view-switch,body[data-light="night"] .view-switch button[aria-pressed="true"]{background:var(--paper);border-color:var(--line);color:var(--ink)}
+body[data-light="night"] .search-wrap,body[data-light="night"] .light-switch,body[data-light="night"] .lookouts button,body[data-light="night"] .landmark-actions button,body[data-light="night"] .landmark-actions select{background:#223944;color:#dfebeb;border-color:#46616c}
+body[data-light="night"] .view-switch button,body[data-light="night"] .head-actions button,body[data-light="night"] .tool-btn,body[data-light="night"] .icon-flat,body[data-light="night"] .search-wrap input,body[data-light="night"] .light-switch button{color:var(--ink)}
+body[data-light="night"] .place-row:hover,body[data-light="night"] .light-switch button[aria-pressed="true"]{background:#335461;color:#f3f7f7}
+body[data-light="night"] .map-footer{background:linear-gradient(transparent,#07121d88)}
+body[data-light="night"] .scale-box{color:#c5d4d6;text-shadow:0 1px 3px #07131a}
+body[data-light="night"] .scale-line{border-color:#d0dee0;filter:none}
+body[data-light="night"] .poi-map-pin,body[data-light="night"] .fb-label{background:#102832dd;color:#c6dcdb;border-color:#54707a;text-shadow:none}
+body[data-light="night"] .brand-mark,body[data-light="night"] .head-actions .tour{background:#2c575a;border-color:#456f72;color:#def6f1}
+body[data-light="night"] .view-switch button[aria-pressed="true"],body[data-light="night"] .place-row[aria-pressed="true"],body[data-light="night"] .layer-row:hover{background:#304951;color:#edf7f6}
+body[data-light="night"] .entry-count,body[data-light="night"] .row-icon,body[data-light="night"] .place-row.featured .row-kind,body[data-light="night"] .place-row.featured .row-icon{background:#264747;color:#b6e5d6}
+body[data-light="night"] .row-kind,body[data-light="night"] .search-wrap input::placeholder,body[data-light="night"] .layer-row>.icon{color:#a8c1bf}
+body[data-light="night"] .search-key{border-color:#4a666a;color:#b4cac8}
+body[data-light="night"] #reference-view{color-scheme:light}
+#show-start{background:#243948;color:#f8f2da;border:1px solid #45606c;white-space:nowrap}
+#show-start[aria-pressed=true]{background:#3d4c57;color:#ffdda1;border-color:#a59979}
+@media(max-width:680px){#show-start{min-width:32px;height:33px;padding:0 7px}#show-start span{display:none}}
+.drag-navigation{position:absolute;top:calc(var(--hdr,64px) + 12px);right:var(--margin,18px);z-index:3;display:inline-flex;border-radius:8px;padding:3px;border:1px solid var(--line);background:var(--paper,#f6f9f4);box-shadow:0 3px 13px #132e2d22}
+.drag-navigation button{font:600 13px/1.2 "Microsoft YaHei",sans-serif;color:inherit;border-radius:5px;min-width:45px;min-height:32px;padding:4px 9px}
+.drag-navigation button[aria-pressed=true]{background:var(--accent,#12594e);color:#fff}.drag-navigation button:disabled{opacity:.48}
+#hz-navigation{top:79px;right:18px;background:var(--bg);color:var(--fg)}#hz-experience[data-night=true] #hz-navigation button[aria-pressed=true],body[data-light=night] #sz-navigation button[aria-pressed=true]{background:#34584f;color:#eafbdf}
+body.immersive #sz-navigation,#hz-experience.hz-immersive #hz-navigation{display:none}
+#map-canvas[data-navigation=pan],#hz-canvas[data-navigation=pan]{cursor:grab}#map-canvas[data-dragging],#hz-canvas[data-dragging]{cursor:grabbing}
+@media(max-width:610px){#hz-navigation{top:105px;right:10px}.drag-navigation button{min-width:42px;min-height:31px}}
+#map-data-credit{position:fixed;z-index:9;top:max(84px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);max-width:calc(100% - 28px);padding:7px 13px;border:1px solid #91a79d;border-radius:18px;background:#142c29;color:#f0f7f2;box-shadow:0 2px 12px #122d2733;font:500 13px/1.4 system-ui,sans-serif;text-align:center;white-space:nowrap}
+#map-data-credit a{color:inherit;text-underline-offset:3px}
+@media(max-width:680px){#map-data-credit{top:max(124px,env(safe-area-inset-top))}}
+</style>
+</head>
+<body>
+<svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+<symbol id="i-map" viewBox="0 0 24 24"><path d="m2.5 5.5 6-2.5 7 3 6-2.5v15l-6 2.5-7-3-6 2.5zM8.5 3v15m7-12v15"/></symbol>
+<symbol id="i-block" viewBox="0 0 24 24"><path d="M3 20V8l6-3v15M9 11l5-3v12m0-14 6-3v17M2 20h20"/></symbol>
+<symbol id="i-tower" viewBox="0 0 24 24"><path d="M7.5 21c-.3-6.3 0-13.5 4.5-19 4.5 5.5 4.8 12.7 4.5 19zM12 2v19M7.5 17c2 1.7 7 1.7 9 0"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M19 10c0 4.9-7 11-7 11s-7-6.1-7-11a7 7 0 1 1 14 0z"/><circle cx="12" cy="10" r="2.3"/></symbol>
+<symbol id="i-index" viewBox="0 0 24 24"><path d="M4 5h16v14H4zM10 5v14m3-10h4m-4 4h4"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></symbol>
+<symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5zM3 12l9 5 9-5M3 16l9 5 9-5"/></symbol>
+<symbol id="i-hide" viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6M6 9l3-3m6 0 3 3m0 6-3 3m-6 0-3-3"/></symbol>
+<symbol id="i-expand" viewBox="0 0 24 24"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="m8 4.5 12 7.5-12 7.5z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="4"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+<symbol id="i-fold" viewBox="0 0 24 24"><path d="M4 4h16v16H4zM9 4v16m7-11-3 3 3 3"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 1.5v3m0 15v3m10.5-10.5h-3m-15 0h-3m18-7.5-2.1 2.1m-10.8 10.8-2.1 2.1m15 0-2.1-2.1M6.6 6.6 4.5 4.5"/></symbol>
+<symbol id="i-dusk" viewBox="0 0 24 24"><path d="M3 15h18M5 18h14m-11-3a4 4 0 1 1 8 0M12 4v3M4 9l2 2m14-2-2 2"/></symbol>
+<symbol id="i-night" viewBox="0 0 24 24"><path d="M20 14.5A8.6 8.6 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5zM17 2v5m-2.5-2.5h5"/></symbol>
+<symbol id="i-road" viewBox="0 0 24 24"><path d="m8 3-4 18m12-18 4 18M12 4v4m0 3v3m0 4v2"/></symbol>
+<symbol id="i-tree" viewBox="0 0 24 24"><path d="m12 2-7 10h3l-4 5h16l-4-5h3zM12 17v5"/></symbol>
+<symbol id="i-water" viewBox="0 0 24 24"><path d="M2 9q2-3 5 0t5 0 5 0 5 0M2 15q2-3 5 0t5 0 5 0 5 0"/></symbol>
+<symbol id="i-terrain" viewBox="0 0 24 24"><path d="m2 19 8-14 5 8 3-4 4 10zM7.5 9.5l2.4 2.4 2.4-2.4"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14m-7-7h14"/></symbol>
+<symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+<symbol id="i-reset" viewBox="0 0 24 24"><path d="M4 6v5h5M4.8 10a7.9 7.9 0 1 1 .8 7"/></symbol>
+<symbol id="i-ruler" viewBox="0 0 24 24"><path d="m3 16 13-13 5 5L8 21zM8 12l2 2m1-5 2 2m1-5 2 2"/></symbol>
+</defs></svg>
+<div id="sz-experience"><main id="stage" aria-label="深圳南山三维城市沙盘"><canvas id="map-canvas" tabindex="0" aria-label="南山三维地图，拖动平移，右键环绕，滚轮缩放"></canvas><div id="map-labels" role="group" aria-label="地图地标"></div></main>
+<header class="topbar">
+  <div class="brand"><div class="brand-mark" aria-hidden="true"><svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65"><path d="m2 17 6-6 4 4 6-9 10 11M2 20q5-3 9 0t9 0 8-1M5 24q4-2 8 0t9 0"/></svg></div><div><h1>南山城市沙盘</h1><span class="city-name">广东 · 深圳</span></div></div>
+  <nav class="view-switch" aria-label="沙盘机位">
+    <button type="button" data-view="district" aria-pressed="true"><svg class="icon"><use href="#i-map"/></svg>全区</button>
+    <button type="button" data-view="houhai" aria-pressed="false"><svg class="icon"><use href="#i-block"/></svg>后海街区</button>
+    <button type="button" data-view="tower" aria-pressed="false"><svg class="icon"><use href="#i-tower"/></svg>地标单体</button>
+  </nav>
+  <div class="head-actions">
+    <button type="button" class="button-soft" id="show-start" aria-pressed="false" aria-label="切换南山区联动夜景" title="观看南山区联动夜景"><svg class="icon"><use href="#i-night"/></svg><span>夜景</span></button>
+    <button type="button" class="tour" id="tour-btn" aria-pressed="false" title="开始自动导览"><svg class="icon"><use href="#i-play"/></svg><span>导览</span></button>
+    <button type="button" class="button-soft" id="settings-btn" aria-expanded="false" aria-controls="settings-panel" aria-label="图层、光照与数据来源" title="图层、光照与数据来源"><svg class="icon"><use href="#i-layers"/></svg><span>图层</span></button>
+    <button type="button" class="icon-btn" id="fold-btn" title="收起全部控件" aria-label="收起全部控件"><svg class="icon"><use href="#i-hide"/></svg></button>
+  </div>
+</header>
+<nav id="sz-navigation" class="drag-navigation" aria-label="拖动方式"><button type="button" data-drag-mode="pan" aria-pressed="true" title="拖动地图平移，右键环绕">平移</button><button type="button" data-drag-mode="orbit" aria-pressed="false" title="拖动环绕，右键平移">环绕</button></nav>
+<section class="catalog surface" aria-labelledby="catalog-title" id="catalog-panel">
+  <div class="panel-head"><div class="panel-title"><h2 id="catalog-title">地标索引</h2><span class="entry-count" id="place-count" hidden></span></div><button type="button" class="icon-flat" id="catalog-close" aria-label="收起地标索引" title="收起地标索引"><svg class="icon"><use href="#i-fold"/></svg></button></div>
+  <div class="search-wrap"><svg class="icon"><use href="#i-search"/></svg><input type="search" id="search" placeholder="搜索地标或片区" autocomplete="off" aria-label="搜索地标或片区"><span class="search-key" aria-hidden="true">/</span><button type="button" class="clear-search icon-flat" id="clear-search" title="清空搜索" aria-label="清空搜索" hidden><svg class="icon"><use href="#i-close"/></svg></button></div>
+  <div class="place-list" id="place-list" aria-label="地标搜索结果"></div>
+  <nav class="lookouts" aria-label="景观取景"><button type="button" data-look="skyline">南山城市俯瞰</button><button type="button" data-look="lake">人才公园湖岸</button><button type="button" data-look="sea">深圳湾海岸</button><button type="button" data-look="streets">街区立面</button><button type="button" data-look="homes">南头街坊</button><button type="button" data-look="works">厂房屋顶</button><button type="button" data-look="grove">湖畔林荫</button><button type="button" data-look="ridge">塘朗山山脊</button></nav>
+</section>
+<button type="button" id="index-btn" class="catalog-open surface" aria-expanded="true" aria-controls="catalog-panel" hidden><svg class="icon"><use href="#i-index"/></svg>地标索引</button>
+<section class="settings surface" id="settings-panel" hidden aria-labelledby="settings-title">
+  <div class="panel-head"><h2 id="settings-title">地图设置</h2><button type="button" class="icon-flat" id="settings-close" aria-label="关闭地图设置"><svg class="icon"><use href="#i-close"/></svg></button></div>
+  <p class="setting-title">光照</p><div class="light-switch"><button type="button" data-light="day" aria-pressed="true"><svg class="icon"><use href="#i-sun"/></svg>日景</button><button type="button" data-light="dusk" aria-pressed="false"><svg class="icon"><use href="#i-dusk"/></svg>暮色</button><button type="button" data-light="night" aria-pressed="false"><svg class="icon"><use href="#i-night"/></svg>夜景</button></div>
+  <p class="setting-title">建筑外观</p><div class="light-switch"><button type="button" data-style="material" aria-pressed="true">材质</button><button type="button" data-style="clay" aria-pressed="false">白模</button></div>
+  <label class="layer-row"><svg class="icon"><use href="#i-play"/></svg><span>场景动态</span><input type="checkbox" id="scene-motion" checked></label>
+  <p class="setting-title">显示图层</p>
+  <label class="layer-row"><svg class="icon"><use href="#i-block"/></svg><span>街区建筑</span><input type="checkbox" data-layer="buildings" checked></label>
+  <label class="layer-row"><svg class="icon"><use href="#i-road"/></svg><span>道路</span><input type="checkbox" data-layer="roads" checked></label>
+  <label class="layer-row"><svg class="icon"><use href="#i-tree"/></svg><span>植被</span><input type="checkbox" data-layer="vegetation" checked></label>
+  <label class="layer-row"><svg class="icon"><use href="#i-water"/></svg><span>水系</span><input type="checkbox" data-layer="water" checked></label>
+  <label class="layer-row"><svg class="icon" viewBox="0 0 24 24"><path d="M2 7c4 0 7 2 9 6 2-4 6-6 11-6M8 5c2 0 4 1 5 3 1-2 3-3 5-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><span>飞鸟</span><input type="checkbox" data-layer="birds" checked></label>
+  <label class="layer-row"><svg class="icon"><use href="#i-terrain"/></svg><span>地形</span><input type="checkbox" data-layer="terrain" checked></label>
+  <label class="layer-row"><svg class="icon"><use href="#i-map"/></svg><span>卫星底色</span><input type="checkbox" data-layer="imagery" checked></label>
+  <label class="layer-row"><svg class="icon"><use href="#i-terrain"/></svg><span>山地等高线</span><input type="checkbox" data-layer="contours"></label>
+  <label class="layer-row"><svg class="icon"><use href="#i-tower"/></svg><span>地标建筑</span><input type="checkbox" data-layer="landmarks" checked></label>
+  <label class="layer-row"><svg class="icon"><use href="#i-pin"/></svg><span>地标标注</span><input type="checkbox" data-layer="labels" checked></label>
+  <button type="button" id="measure-btn" class="button-soft" aria-pressed="false" style="margin:9px 15px 4px"><svg class="icon"><use href="#i-ruler"/></svg>两点测距</button>
+  <details class="map-help"><summary>操作与数据来源</summary>
+    <p id="help-input">左键或单指拖动地图平移。选择“环绕”可绕当前地点观察，也可按住鼠标右键拖动。滚轮或双指捏合可缩放。点选地图标注或搜索结果可定位地点。</p>
+    <p>地块、建筑轮廓与道路数据 © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>，采用 <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">Open Database License 1.0</a>。</p>
+    <p>山体依据 <a href="https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM" target="_blank" rel="noopener">Copernicus WorldDEM-30（GLO-30）</a>制作。原始数据 © DLR e.V. 2010–2014、© Airbus Defence and Space GmbH 2014–2018，由欧盟与欧洲航天局通过 Copernicus 提供，保留所有权利。依法或依委托管理 Copernicus 计划的机构对 WorldDEM-30 的使用不承担责任。</p>
+    <p>九座地标通过 Blender 独立建模，外观采用即梦 Seedream 5.5 多视图和材质参考。周边建筑按地块用途、楼高和轮廓推定立面，缺少高度记录时按楼层或用途估算。树木按地类与岸线布置。</p>
+<p><a href="https://github.com/Kyrie11123/interactive-3d-city-sandbox" target="_blank" rel="noopener">项目源码</a> · <a href="https://github.com/Kyrie11123/interactive-3d-city-sandbox/blob/main/LICENSE" target="_blank" rel="noopener">软件许可（AGPL-3.0-only）</a></p>
+    <details><summary>地标实景与材质署名</summary><ul class="photo-credits" id="photo-credits"></ul></details>
+    <p>腾讯双塔的幕墙参照 <a href="https://commons.wikimedia.org/wiki/File:TencentBinhaiMansion.jpg" target="_blank" rel="noopener">花浅葱的实景照片（CC0）</a>，塔高与连廊层位参照 <a href="https://global.ctbuh.org/resources/papers/download/2976-tencent-seafront-tower-a-case-study-on-facade-engineering-as-functional-patterns.pdf" target="_blank" rel="noopener">幕墙工程案例</a>。</p>
+    <p>大陆样区地表底色采用 2026 年 10 月 7 日的 <a href="https://registry.opendata.aws/sentinel-2-l2a-cogs/" target="_blank" rel="noopener">Sentinel-2A L2A</a> 真彩色影像，经配准及云水遮罩后离线内嵌。Contains modified Copernicus Sentinel data 2026.</p>
+  </details>
+</section>
+<aside class="tools" aria-label="地图工具">
+  <button type="button" class="compass surface" id="compass-btn" title="正北朝上" aria-label="正北朝上"><span>N</span><svg viewBox="0 0 24 28" id="compass-needle" aria-hidden="true"><path d="M12 1 17 23l-5-4z" fill="#08705c"/><path d="m12 1-5 22 5-4z" fill="#a8b6a9"/></svg></button>
+  <div class="tool-stack surface"><button type="button" class="tool-btn" id="zoom-in" aria-label="拉近地图" title="拉近"><svg class="icon"><use href="#i-plus"/></svg></button><button type="button" class="tool-btn" id="zoom-out" aria-label="拉远地图" title="拉远"><svg class="icon"><use href="#i-minus"/></svg></button><button type="button" class="tool-btn" id="reset-btn" aria-label="复位当前视角" title="复位视角"><svg class="icon"><use href="#i-reset"/></svg></button><button type="button" class="tool-btn" id="fullscreen-btn" aria-label="全屏" title="全屏"><svg class="icon"><use href="#i-expand"/></svg></button></div>
+</aside>
+<article class="place-info surface" id="place-info" hidden><button type="button" class="icon-flat" id="info-close" aria-label="关闭地点信息"><svg class="icon"><use href="#i-close"/></svg></button><div class="info-meta"><span id="info-area"></span><span id="info-kind"></span></div><h2 id="info-name"></h2><p id="info-description"></p><div class="landmark-actions" id="landmark-actions" hidden><button id="landmark-inspect" type="button">单独查看</button><button id="landmark-orbit" type="button" aria-pressed="false" hidden>自动环绕</button><button id="landmark-compare" type="button" aria-haspopup="dialog">实景对照</button><select id="landmark-select" aria-label="切换精细地标" hidden></select></div></article>
+<dialog id="reference-view" aria-labelledby="reference-title">
+  <div class="reference-head"><h2 id="reference-title"></h2><button type="button" class="icon-flat" id="reference-close" aria-label="关闭对照"><svg class="icon"><use href="#i-close"/></svg></button></div>
+  <div class="reference-tabs" role="tablist" aria-label="建筑参考">
+    <button type="button" id="compare-tab" role="tab" aria-selected="true" aria-controls="compare-panel">外观对照</button>
+    <button type="button" id="material-tab" role="tab" aria-selected="false" aria-controls="material-panel" tabindex="-1">材质原图</button>
+  </div>
+  <section id="compare-panel" role="tabpanel" aria-labelledby="compare-tab" tabindex="0"><figure><img id="reference-image" alt=""><figcaption id="reference-caption"></figcaption></figure></section>
+  <section id="material-panel" role="tabpanel" aria-labelledby="material-tab" tabindex="0" hidden><figure><img id="material-image" alt=""><figcaption><h3>Seedream 5.5 材质板</h3><ul id="material-labels"></ul><p id="material-credit"></p></figcaption></figure></section>
+</dialog>
+<div id="map-status" role="status" aria-live="polite"></div>
+<div class="map-footer"><div class="scale-box" aria-label="地图比例尺"><span id="scale-text"></span><i class="scale-line" id="scale-line" hidden></i></div></div>
+<button type="button" class="catalog-open surface restore" id="restore-btn" aria-label="显示沙盘控件" hidden><svg class="icon"><use href="#i-index"/></svg>显示控件</button>
+</div>
+<!-- CITY_NAVIGATION -->
+<aside id="map-data-credit" aria-label="地图数据署名">地图数据 © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap 贡献者</a></aside>
+<script>
+(() => {
+  // Keep the initial credit readable after the large offline file has finished loading.
+  window.addEventListener('load',()=>requestAnimationFrame(()=>{
+    setTimeout(()=>{document.getElementById('map-data-credit').hidden=true},7000);
+  }),{once:true});
+  const byId = id => document.getElementById(id);
+  const mobile = window.matchMedia('(max-width:680px)');
+  let places = [], selected = null;
+  const svg = id => {
+    const namespace = 'http://www.w3.org/2000/svg';
+    const el=document.createElementNS(namespace,'svg'), use=document.createElementNS(namespace,'use');
+    el.classList.add('icon'); el.setAttribute('aria-hidden','true'); use.setAttribute('href','#i-'+id); el.append(use); return el;
+  };
+  const text = (className,value) => {
+    const el=document.createElement('span');el.className=className;el.textContent=value||'';return el;
+  };
+  const normalized = v => String(v??'').toLocaleLowerCase().replace(/[\s·-]/g,'');
+  const isFeatured = v => /精模|精细|单体|detail|model|hero|tower/i.test(String(v||''));
+  const kindLabel = v => {
+    if (!v) return '沙盘定位';
+    if (isFeatured(v)) return '精细模型';
+    if (/white|mass|block|白模/i.test(String(v))) return '街区白模';
+    if (/[\u3400-\u9fff]/.test(String(v))) return String(v);
+    return '沙盘定位';
+  };
+  function toggleCatalog(open) {
+    byId('catalog-panel').hidden=!open; byId('index-btn').hidden=open;
+    byId('index-btn').setAttribute('aria-expanded',String(open));
+    if (open && mobile.matches) toggleSettings(false);
+  }
+  function toggleSettings(open) {
+    byId('settings-panel').hidden=!open;byId('settings-btn').setAttribute('aria-expanded',String(open));
+    if (open && mobile.matches) toggleCatalog(false);
+  }
+  function setImmersive(enabled) {
+    document.body.classList.toggle('immersive',enabled);byId('restore-btn').hidden=!enabled;
+    (enabled?byId('restore-btn'):byId('fold-btn')).focus({preventScroll:true});
+  }
+  function renderPlaces() {
+    const query=normalized(byId('search').value);
+    const results=places.filter(p=>normalized([p.name,p.area,p.kind,p.alias,p.aliases,p.keywords].filter(Boolean).join(' ')).includes(query));
+    const frag=document.createDocumentFragment();
+    for(const p of results) {
+      const row=document.createElement('button');row.type='button';row.className='place-row';row.dataset.place=String(p.id);
+      const featured=isFeatured(p.kind);row.classList.toggle('featured',featured);
+      row.setAttribute('aria-pressed',String(String(p.id)===String(selected)));
+      const icon=text('row-icon','');icon.append(svg(featured?'tower':'pin'));
+      const main=text('row-main','');main.append(text('row-name',p.name));if(p.area)main.append(text('row-area',p.area));
+      row.append(icon,main,text('row-kind',kindLabel(p.kind)));frag.append(row);
+    }
+    if (!results.length){const empty=document.createElement('p');empty.className='empty-list';empty.textContent='没有匹配的地点';frag.append(empty)}
+    byId('place-list').replaceChildren(frag);
+    byId('place-count').textContent=String(results.length);byId('place-count').hidden=false;
+    byId('clear-search').hidden=!query;document.querySelector('.search-key').hidden=!!query;
+  }
+  function setSelected(id) {
+    selected=id;byId('place-list').querySelectorAll('[data-place]').forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.place===String(id))));
+  }
+  function setView(v){
+    document.querySelectorAll('[data-view]').forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.view===v)));
+    byId('landmark-select').hidden=v!=='tower';
+    byId('landmark-orbit').hidden=v!=='tower';
+    byId('landmark-inspect').textContent=v==='tower'?'查看街区落位':'单独查看';
+  }
+  function setLight(v){document.body.dataset.light=v;document.querySelectorAll('button[data-light]').forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.light===v)))}
+  function setStyle(v){document.body.dataset.style=v;document.querySelectorAll('button[data-style]').forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.style===v)))}
+  function setOrbit(active,atlas=false){
+    const b=byId('landmark-orbit');b.setAttribute('aria-pressed',String(active));
+    b.textContent=active?(atlas?'暂停轮播':'暂停环绕'):(atlas?'轮播角度':'自动环绕');
+  }
+  function setTour(active){
+    const btn=byId('tour-btn');btn.setAttribute('aria-pressed',String(!!active));btn.title=active?'暂停导览':'开始自动导览';
+    btn.querySelector('use').setAttribute('href',active?'#i-pause':'#i-play');btn.querySelector('span').textContent=active?'暂停':'导览';
+  }
+  function setLandmarkCatalog(models,visual){
+    const select=byId('landmark-select'),list=byId('photo-credits'),dialog=byId('reference-view');
+    function external(label,url){
+      const a=document.createElement('a');a.href=url;a.textContent=label;a.target='_blank';a.rel='noopener noreferrer';return a;
+    }
+    function credit(m,where){
+      if(!m.photo){
+        where.append(document.createTextNode(m.creditNote||'形态与外观参考详见建筑资料。'));if(m.referenceUrl)where.append(external('场馆资料',m.referenceUrl));return;
+      }
+      const p=m.photo;
+      where.append(document.createTextNode('实景摄影 '+p.author+' · '),external('原图',p.url),' · ');
+      const licenseUrl=/BY-SA/i.test(p.license)?'https://creativecommons.org/licenses/by-sa/4.0/':/CC0/i.test(p.license)?'https://creativecommons.org/publicdomain/zero/1.0/':p.url;
+      where.append(external(p.license||'授权资料',licenseUrl));
+      if(/CC BY-SA/i.test(p.license))where.append(document.createTextNode('。原图经过裁切并用作即梦多视图与纹理参考，相关改编按同一许可共享。'));
+    }
+    for(const m of models){
+      const choice=new Option(m.name,m.id);select.add(choice);
+      const li=document.createElement('li');li.append(document.createTextNode(m.name+'　'));credit(m,li);list.append(li);
+    }
+    const compareTab=byId('compare-tab'),materialTab=byId('material-tab'),tabs=[compareTab,materialTab];
+    let activeModel=null;
+    function activateTab(tab,focus=false){
+      for(const button of tabs){
+        const active=button===tab;
+        button.setAttribute('aria-selected',String(active));
+        button.tabIndex=active?0:-1;
+        byId(button.getAttribute('aria-controls')).hidden=!active;
+      }
+      if(tab===materialTab&&activeModel&&byId('material-image').dataset.model!==activeModel.id){
+        const img=byId('material-image'),labels=byId('material-labels');
+        img.src=visual('materials',activeModel.id);img.dataset.model=activeModel.id;
+        img.alt=activeModel.name+'的 Seedream 5.5 四象限原始材质板';
+        const provenance=byId('material-credit');provenance.replaceChildren();
+        if(activeModel.photo)credit(activeModel,provenance);
+        else if(activeModel.referenceUrl)provenance.append(external('场馆建筑资料',activeModel.referenceUrl));
+        const positions=['左上','右上','左下','右下'];
+        labels.replaceChildren(...activeModel.materialLabels.map((material,i)=>{
+          const li=document.createElement('li'),pos=document.createElement('small');
+          pos.textContent=positions[i];li.append(pos,material);return li;
+        }));
+      }
+      if(focus)tab.focus({preventScroll:true});
+    }
+    for(const button of tabs){
+      button.addEventListener('click',()=>activateTab(button));
+      button.addEventListener('keydown',event=>{
+        let next=null;
+        if(event.key==='Home')next=compareTab;
+        else if(event.key==='End')next=materialTab;
+        else if(event.key==='ArrowLeft'||event.key==='ArrowRight')next=button===compareTab?materialTab:compareTab;
+        if(next){event.preventDefault();activateTab(next,true);}
+      });
+    }
+    byId('landmark-compare').addEventListener('click',()=>{
+      const m=models.find(m=>m.id===selected);if(!m)return;
+      activeModel=m;
+      const img=byId('reference-image'),caption=byId('reference-caption');
+      img.src=visual('compare',m.id);img.alt=m.name+'的建筑参考、即梦视图与三维模型对照';
+      byId('reference-title').textContent=m.name;
+      caption.replaceChildren();credit(m,caption);activateTab(compareTab);dialog.showModal();
+      compareTab.focus({preventScroll:true});
+    });
+    byId('reference-close').addEventListener('click',()=>dialog.close());
+    dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();}});
+    dialog.addEventListener('close',()=>byId('landmark-compare').focus({preventScroll:true}));
+  }
+  function setPlaceInfo(p) {
+    byId('place-info').hidden=!p||!p.name;if(!p||!p.name)return;
+    byId('info-name').textContent=p.name;byId('info-area').textContent=p.area||'';byId('info-kind').textContent=p.kind?kindLabel(p.kind):'';
+    byId('info-description').textContent=p.description||'';byId('info-description').hidden=!p.description;
+    byId('landmark-actions').hidden=!isFeatured(p.kind);
+    if(isFeatured(p.kind))byId('landmark-select').value=p.id;
+    if(mobile.matches)toggleCatalog(false);
+  }
+  byId('index-btn').addEventListener('click',()=>toggleCatalog(true));
+  byId('catalog-close').addEventListener('click',()=>toggleCatalog(false));
+  byId('settings-btn').addEventListener('click',()=>toggleSettings(byId('settings-panel').hidden));
+  byId('settings-close').addEventListener('click',()=>toggleSettings(false));
+  byId('fold-btn').addEventListener('click',()=>setImmersive(true));
+  byId('restore-btn').addEventListener('click',()=>setImmersive(false));
+  byId('info-close').addEventListener('click',()=>{byId('place-info').hidden=true});
+  byId('search').addEventListener('input',renderPlaces);
+  byId('clear-search').addEventListener('click',()=>{byId('search').value='';renderPlaces();byId('search').focus()});
+  byId('search').addEventListener('keydown',e=>{if(e.key==='Enter'){const row=byId('place-list').querySelector('[data-place]');if(row){e.preventDefault();row.click()}}});
+  document.addEventListener('pointerdown',event=>{if(!byId('settings-panel').hidden && !byId('settings-panel').contains(event.target) && !byId('settings-btn').contains(event.target))toggleSettings(false)});
+  document.querySelectorAll('button[data-light]').forEach(el=>el.addEventListener('click',()=>setLight(el.dataset.light)));
+  document.querySelectorAll('button[data-style]').forEach(el=>el.addEventListener('click',()=>setStyle(el.dataset.style)));
+  byId('fullscreen-btn').addEventListener('click',async()=>{
+    try{
+      if(document.fullscreenElement)await document.exitFullscreen();else if(document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen();else setImmersive(true);
+    }catch{setImmersive(true)}
+  });
+  document.addEventListener('fullscreenchange',()=>{
+    const title=document.fullscreenElement?'退出全屏':'全屏';byId('fullscreen-btn').title=title;byId('fullscreen-btn').setAttribute('aria-label',title);
+  });
+  document.addEventListener('keydown',e=>{
+    if((document.documentElement.dataset.city||'shenzhen')!=='shenzhen'||document.getElementById('atlas-chooser')?.open)return;
+    if(byId('reference-view').open)return;
+    if(e.key==='Escape'){
+      if(document.body.classList.contains('immersive'))setImmersive(false);
+      else if(!byId('settings-panel').hidden)toggleSettings(false);
+      else if(!byId('place-info').hidden)byId('place-info').hidden=true;
+      if(document.activeElement===byId('search'))byId('search').blur();
+    } else if(e.key==='/' && !e.altKey && !e.ctrlKey && !e.metaKey && !['INPUT','TEXTAREA'].includes(document.activeElement.tagName)){
+      e.preventDefault();if(document.body.classList.contains('immersive'))setImmersive(false);toggleCatalog(true);byId('search').focus();
+    }
+  });
+  toggleCatalog(!mobile.matches);setLight('day');
+  mobile.addEventListener('change',e=>toggleCatalog(!e.matches));
+  window.MapUI={
+    setPlaces(data){places=Array.isArray(data)?data:[];renderPlaces()},
+    setSelected,setView,setLight,setStyle,setTour,setPlaceInfo,setOrbit,setLandmarkCatalog,
+    setLayers(state){document.querySelectorAll('input[data-layer]').forEach(el=>{if(state&&Object.prototype.hasOwnProperty.call(state,el.dataset.layer))el.checked=!!state[el.dataset.layer]})},
+    setCompass(degrees){if(Number.isFinite(Number(degrees)))byId('compass-needle').style.transform='rotate('+Number(degrees)+'deg)'},
+    setScale(label,width){byId('scale-text').textContent=label||'';const line=byId('scale-line');line.hidden=!label;if(Number.isFinite(width))line.style.width=Math.max(4,width)+'px'},
+    setImmersive,toggleCatalog,toggleSettings
+  };
+})();
+</script>
+<!-- APP_SCRIPT -->
+</body>
+</html>

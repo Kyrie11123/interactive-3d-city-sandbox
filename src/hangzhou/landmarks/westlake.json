@@ -1,0 +1,317 @@
+[
+  {
+    "id": "leifeng",
+    "name": "雷峰塔",
+    "area": "夕照山",
+    "lon": 120.14501472,
+    "lat": 30.23388616,
+    "x": -7218.458,
+    "z": 123.471,
+    "height": 71.679,
+    "width": 55.631,
+    "depth": 55.631,
+    "bounds": [
+      [
+        -27.815515518188477,
+        0,
+        -27.815515518188477
+      ],
+      [
+        27.815515518188477,
+        71.67900085449219,
+        27.815515518188477
+      ]
+    ],
+    "glb": "leifeng.glb",
+    "file": "leifeng.glb",
+    "description": "夕照山上的现代重建塔以八角遗址保护罩托起五层铜包楼阁。逐层回廊下方是斗栱、椽头和铜瓦翼角，顶部另起鎏金相轮与刹杆。",
+    "sourceUrl": "https://wbdl.hzwbzx.cn/house?id=85",
+    "detailSource": "https://z.hangzhou.com.cn/2021/syjy/content/content_8340842.html",
+    "coordinateSource": "实测OSM八角面质心",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:Leifeng_Pagoda_20191102.jpg",
+    "photoAuthor": "xiquinhosilva",
+    "photoLicense": "CC BY 2.0",
+    "view": {
+      "azimuth": 344,
+      "elevation": 9,
+      "distance": 137
+    },
+    "singleView": {
+      "azimuth": 344,
+      "elevation": 9,
+      "distance": 137
+    },
+    "excludeOsmIds": [
+      "w229726934"
+    ],
+    "heritage": true,
+    "foundationType": "terrain",
+    "gradeApron": 4.5,
+    "gradeMargin": 9.5,
+    "materialSource": "Seedream 5.5",
+    "views": "leifeng-views.jpg",
+    "materials": "leifeng-materials.jpg",
+    "thumbnail": "leifeng-thumb.jpg"
+  },
+  {
+    "id": "liuhe",
+    "name": "六和塔",
+    "area": "月轮山",
+    "lon": 120.12661023,
+    "lat": 30.19833351,
+    "x": -8990.166,
+    "z": 4064.554,
+    "height": 59.89,
+    "width": 36.587,
+    "depth": 36.587,
+    "bounds": [
+      [
+        -18.293729782104492,
+        0,
+        -18.293729782104492
+      ],
+      [
+        18.293729782104492,
+        59.88999938964844,
+        18.293729782104492
+      ]
+    ],
+    "glb": "liuhe.glb",
+    "file": "liuhe.glb",
+    "description": "面向钱塘江的八角砖木楼阁塔高59.89米。外部十三道檐由七个开敞廊层和六个较矮暗层相间构成，檐角逐级收窄，顶部收束于小金属塔刹。",
+    "sourceUrl": "https://wbdl.hzwbzx.cn/house?id=2",
+    "detailSource": "https://www.ehangzhou.gov.cn/2018-06/14/c_242884.htm",
+    "coordinateSource": "OSM八角面质心；未使用附近与塔同名的公交站",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:Liuhe_Pagoda_2016_January.jpg",
+    "photoAuthor": "Morio",
+    "photoLicense": "CC BY-SA 4.0",
+    "view": {
+      "azimuth": 120,
+      "elevation": 9,
+      "distance": 105
+    },
+    "singleView": {
+      "azimuth": 120,
+      "elevation": 9,
+      "distance": 105
+    },
+    "excludeOsmIds": [
+      "w159184108"
+    ],
+    "heritage": true,
+    "foundationType": "terrain",
+    "gradeApron": 4.5,
+    "gradeMargin": 9.5,
+    "materialSource": "Seedream 5.5",
+    "views": "liuhe-views.jpg",
+    "materials": "liuhe-materials.jpg",
+    "thumbnail": "liuhe-thumb.jpg"
+  },
+  {
+    "id": "baochu",
+    "name": "保俶塔",
+    "area": "宝石山",
+    "lon": 120.1433748,
+    "lat": 30.2633417,
+    "x": -7376.325,
+    "z": -3141.734,
+    "height": 45.3,
+    "width": 16.23,
+    "depth": 15.597,
+    "bounds": [
+      [
+        -6.603778839111328,
+        0,
+        -7.726384162902832
+      ],
+      [
+        9.626500129699707,
+        45.29999923706055,
+        7.870491981506348
+      ]
+    ],
+    "glb": "baochu.glb",
+    "file": "baochu.glb",
+    "description": "宝石山的保俶塔为八面七层实心砖塔，高45.3米。塔壁、叠涩檐与浅砖作窗从底层向上收分，35米塔身之上为10.3米铁刹。",
+    "sourceUrl": "https://www.hangzhou2022.cn/hzhyn/mlhz/202105/t20210514_18014.shtml",
+    "detailSource": "https://hznews.hangzhou.com.cn/wghz/content/2024-04/25/content_8720355.htm",
+    "coordinateSource": "OSM塔点n5312284654与实测八角基周w817478210；底层边长3.26米",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:Baochu_Pagoda,_2015-03-22_06.jpg",
+    "photoAuthor": "Siyuwj",
+    "photoLicense": "CC BY-SA 4.0",
+    "view": {
+      "azimuth": 142,
+      "elevation": 8,
+      "distance": 79
+    },
+    "singleView": {
+      "azimuth": 142,
+      "elevation": 8,
+      "distance": 79
+    },
+    "excludeOsmIds": [
+      "w817478210"
+    ],
+    "heritage": true,
+    "foundationType": "terrain",
+    "gradeApron": 4.5,
+    "gradeMargin": 9.5,
+    "materialSource": "Seedream 5.5",
+    "views": "baochu-views.jpg",
+    "materials": "baochu-materials.jpg",
+    "thumbnail": "baochu-thumb.jpg"
+  },
+  {
+    "id": "huxinting",
+    "name": "湖心亭 · 喜清阁",
+    "area": "外西湖 · 湖心亭岛",
+    "lon": 120.13966313,
+    "lat": 30.24858684,
+    "x": -7733.629,
+    "z": -1506.128,
+    "height": 10.11,
+    "width": 16.934,
+    "depth": 14.88,
+    "bounds": [
+      [
+        -8.466801643371582,
+        0,
+        -7.440239906311035
+      ],
+      [
+        8.466801643371582,
+        10.109999656677246,
+        7.440239906311035
+      ]
+    ],
+    "glb": "huxinting.glb",
+    "file": "huxinting.glb",
+    "description": "湖心亭岛东西轴线中央的喜清阁是三开间、两层的清式歇山楼阁。灰筒瓦覆在深褐色木构与白墙裙之上；东侧石牌坊和西侧振鹭亭另有各自位置。",
+    "sourceUrl": "https://whc.unesco.org/uploads/nominations/1334.pdf#page=60",
+    "detailSource": "https://www.meipian.cn/5ekbxjq7",
+    "coordinateSource": "OSM主体阁楼轮廓均心；檐高由现状比例推估",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:West_Lake_IMG_8761_huxin_pavillion_island.jpg",
+    "photoAuthor": "Bjoertvedt",
+    "photoLicense": "CC BY-SA 4.0",
+    "view": {
+      "azimuth": 70,
+      "elevation": 10,
+      "distance": 36
+    },
+    "singleView": {
+      "azimuth": 100,
+      "elevation": 10,
+      "distance": 36
+    },
+    "excludeOsmIds": [
+      "w30086285"
+    ],
+    "heritage": true,
+    "foundationType": "terrain",
+    "gradeApron": 4.5,
+    "gradeMargin": 9.5,
+    "materialSource": "Seedream 5.5",
+    "views": "huxinting-views.jpg",
+    "materials": "huxinting-materials.jpg",
+    "thumbnail": "huxinting-thumb.jpg"
+  },
+  {
+    "id": "santan",
+    "name": "三潭印月 · 三石塔",
+    "area": "小瀛洲南侧水面",
+    "lon": 120.13978019,
+    "lat": 30.23942224,
+    "x": -7722.36,
+    "z": -490.215,
+    "height": 2.42,
+    "width": 56.93,
+    "depth": 66.56,
+    "bounds": [
+      [
+        -20.796667098999023,
+        0,
+        -31.636667251586914
+      ],
+      [
+        36.13333511352539,
+        2.4200000762939453,
+        34.92333221435547
+      ]
+    ],
+    "glb": "santan.glb",
+    "file": "santan.glb",
+    "description": "三座水面石塔分别落在小瀛洲以南的影像点位。每塔的青石球腹有五个贯通圆孔，圆宝盖上是六角开窗小亭和葫芦顶。三座的视觉间距依照实际水面影像。",
+    "sourceUrl": "https://www.hzarchives.org.cn/info/6741",
+    "detailSource": "https://zjnews.zjol.com.cn/system/2011/09/29/017883651.shtml",
+    "coordinateSource": "三枚Esri World Imagery像点分别反算WGS84，并以对应三座OSM建筑面交叉核对；非工程测量",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:Three_Pools_Mirroring_the_Moon.jpg",
+    "photoAuthor": "Hangzhou West Lake, Ten Thousand Strangers",
+    "photoLicense": "CC BY 4.0",
+    "view": {
+      "azimuth": 207,
+      "elevation": 5,
+      "distance": 16
+    },
+    "singleView": {
+      "azimuth": 207,
+      "elevation": 5,
+      "distance": 105
+    },
+    "excludeOsmIds": [
+      "w975360500",
+      "w975360501",
+      "w975360502"
+    ],
+    "heritage": true,
+    "foundationType": "water",
+    "gradeApron": 0,
+    "gradeMargin": 0,
+    "materialSource": "Seedream 5.5",
+    "ground": 5.68,
+    "waterLevel": 6,
+    "placement": "water",
+    "parts": [
+      {
+        "part": "northwest",
+        "pixel": [
+          359.7,
+          270.2
+        ],
+        "lon": 120.13957018,
+        "lat": 30.2397024,
+        "x": -7742.58,
+        "z": -521.27
+      },
+      {
+        "part": "east",
+        "pixel": [
+          575.7,
+          378.3
+        ],
+        "lon": 120.14014953,
+        "lat": 30.2394519,
+        "x": -7686.81,
+        "z": -493.5
+      },
+      {
+        "part": "south",
+        "pixel": [
+          378.6,
+          524.8
+        ],
+        "lon": 120.13962087,
+        "lat": 30.23911243,
+        "x": -7737.7,
+        "z": -455.87
+      }
+    ],
+    "focusOffset": [
+      -15.34,
+      0.94,
+      34.345
+    ],
+    "views": "santan-views.jpg",
+    "materials": "santan-materials.jpg",
+    "thumbnail": "santan-thumb.jpg"
+  }
+]
