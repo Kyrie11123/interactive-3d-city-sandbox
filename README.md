@@ -2,11 +2,19 @@
 
 从深圳湾的人才公园、上海的黄浦江，到杭州的西湖与钱塘江，在浏览器里旋转、缩放和切换昼夜，沿水岸观察三座城市的建筑与灯光。项目包含深圳·南山、上海·浦东及外滩沿岸、浙江·杭州三个场景，以及 30 座可以单独编辑的地标。
 
-## 下载后怎么玩
+> [!IMPORTANT]
+> **普通玩家请勿点击右上角绿色 `<> Code → Download ZIP`！**（那是给开发者二次构建用的源码，无法直接双击打开）
+>
+> **直接点这里下载离线版，免配环境、解压双击 HTML 即可浏览器畅玩：**
+> 👉 **[⬇️ 点击下载：三城离线游玩包 `three-city-sandbox-offline-v1.0.0.zip`（208 MB）](https://github.com/Kyrie11123/interactive-3d-city-sandbox/releases/download/v1.0.0/three-city-sandbox-offline-v1.0.0.zip)**
+>
+> 如需下载 Blender 3D 工程文件或校验码，请前往 [v1.0.0 Releases 下载页](https://github.com/Kyrie11123/interactive-3d-city-sandbox/releases/tag/v1.0.0)。
 
-1. 打开 [v1.0.0 下载页](https://github.com/Kyrie11123/interactive-3d-city-sandbox/releases/tag/v1.0.0)，下载 [三城离线游玩包](https://github.com/Kyrie11123/interactive-3d-city-sandbox/releases/download/v1.0.0/three-city-sandbox-offline-v1.0.0.zip)。
-2. 把 ZIP 完整解压到本地，在电脑上用支持 WebGL 2 的 Chrome 或 Edge 打开 `city-sandbox.html`。地图、模型和页面都在文件里，首次打开时请稍等片刻。
-3. 默认从深圳开始。点击左上角的城市名称换城，从地标索引选择建筑。用鼠标拖动环看街区，滚动滚轮推近建筑，再切到夜景沿江岸拉远。体验离线版无需安装 Node.js 或 Blender。
+## 下载后怎么玩（3 步即开即玩）
+
+1. 点击上方 **[三城离线游玩包](https://github.com/Kyrie11123/interactive-3d-city-sandbox/releases/download/v1.0.0/three-city-sandbox-offline-v1.0.0.zip)** 下载到本地。
+2. 把 ZIP **完整解压**到本地文件夹，用电脑端支持 WebGL 2 的 Chrome 或 Edge 直接双击打开 `city-sandbox.html`（三城地图、精模与灯光秀均已内嵌，首次打开请稍等数秒加载）。
+3. 默认从深圳开始。点击左上角的城市名称切换 **深圳 / 上海 / 杭州**，从地标索引快速定位建筑；鼠标拖动环看街区，滚轮缩放，右上角一键切换日景与夜景灯光秀。**全程无需安装 Node.js、Blender 或任何运行环境。**
 
 | 深圳 · 南山 | 上海 · 浦东 | 浙江 · 杭州 |
 | :---: | :---: | :---: |
