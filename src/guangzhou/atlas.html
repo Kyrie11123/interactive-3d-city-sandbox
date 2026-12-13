@@ -1,0 +1,94 @@
+<div id="gz-experience" hidden>
+  <main id="gz-stage" aria-label="广州云山珠水新中轴三维城市沙盘">
+    <canvas id="gz-canvas" tabindex="0" aria-label="广州沙盘，拖动平移，右键环绕，滚轮缩放"></canvas>
+  </main>
+  <header class="gz-header">
+    <button type="button" class="gz-brand atlas-opener" aria-label="切换城市，当前广州" aria-haspopup="dialog">
+      <b class="gz-seal" aria-hidden="true">穗</b>
+      <span><strong>广州 · 云山珠水</strong><small>广东 · 广州新中轴 ⌄</small></span>
+    </button>
+    <nav class="gz-cameras" aria-label="广州取景">
+      <button type="button" data-gz-view="panorama" aria-pressed="true">珠江全景</button>
+      <button type="button" data-gz-view="north_baiyun" aria-pressed="false">北望白云山</button>
+      <button type="button" data-gz-view="towers_frame" aria-pressed="false">三塔同框</button>
+      <button type="button" data-gz-view="liede_river" aria-pressed="false">猎德江景</button>
+      <select id="gz-camera" aria-label="更多广州机位">
+        <option value="">更多取景</option>
+        <option value="huacheng">花城广场中轴</option>
+        <option value="haixin">海心沙与海心桥</option>
+        <option value="tianhe">天河体育中心</option>
+        <option value="pazhou">琶洲广交会展馆</option>
+        <option value="chigang">赤岗古今双塔</option>
+      </select>
+    </nav>
+    <div class="gz-actions">
+      <button type="button" id="gz-night" title="切换昼夜与珠江灯光秀" aria-pressed="false"><svg class="icon"><use href="#i-night"/></svg><span>夜景灯光秀</span></button>
+      <button type="button" id="gz-tour" title="自动导览" aria-pressed="false"><svg class="icon"><use href="#i-play"/></svg><span>导览</span></button>
+      <button type="button" id="gz-layers" aria-expanded="false" aria-controls="gz-settings" title="图层与来源"><svg class="icon"><use href="#i-layers"/></svg><span>图层</span></button>
+      <button type="button" id="gz-hide" title="收起控件" aria-label="收起控件"><svg class="icon"><use href="#i-hide"/></svg></button>
+    </div>
+  </header>
+  <div class="gz-left">
+    <button type="button" id="gz-index" aria-controls="gz-directory" aria-expanded="false"><svg class="icon"><use href="#i-index"/></svg> 地标索引 ⌄</button>
+    <section id="gz-directory" class="gz-panel" aria-label="广州十二地标索引" hidden>
+      <input id="gz-search" type="search" aria-label="搜索广州地标" placeholder="搜索地标（如 广州塔、东西塔、猎德大桥）">
+      <div id="gz-list"></div>
+    </section>
+  </div>
+  <div id="gz-navigation" class="gz-segment" aria-label="拖动方式">
+    <button type="button" data-gz-drag="pan" aria-pressed="true" title="拖动地图平移，右键环绕">平移</button>
+    <button type="button" data-gz-drag="orbit" aria-pressed="false" title="拖动环绕，右键平移">环绕</button>
+  </div>
+  <section id="gz-settings" class="gz-panel" aria-label="广州图层与数据" hidden>
+    <div class="gz-panel-head"><h2>图层与资料</h2><button type="button" data-gz-close="settings" aria-label="关闭设置">×</button></div>
+    <div id="gz-switches"></div>
+    <details>
+      <summary>操作与数据来源</summary>
+      <p>鼠标左键或单指拖动平移，右键拖动环绕，滚轮或双指缩放。点选地标可近观或切换单体环绕。</p>
+      <p id="gz-source-stats"></p>
+      <p><a href="https://github.com/Kyrie11123/interactive-3d-city-sandbox" target="_blank" rel="noopener">项目源码</a> · <a href="https://github.com/Kyrie11123/interactive-3d-city-sandbox/blob/main/LICENSE" target="_blank" rel="noopener">软件许可（AGPL-3.0-only）</a></p>
+      <p><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors · ODbL</a></p>
+      <p>白云山至珠江地形高程取自 AWS Terrain Tiles（Mapzen Terrarium / SRTM 开放高程数据）；十二座核心地标基于 Blender 逐栋立体建模并结合即梦 Seedream 5.5 多视图与材质板制作；48 秒四幕“珠江光潮”为沙盘原创编排。</p>
+    </details>
+  </section>
+  <aside id="gz-info" class="gz-panel" aria-label="当前广州地标" hidden>
+    <div class="gz-panel-head"><small id="gz-area"></small><button type="button" data-gz-close="info" aria-label="关闭地标信息">×</button></div>
+    <h2 id="gz-name"></h2>
+    <p id="gz-description"></p>
+    <div class="gz-buttons">
+      <button type="button" id="gz-single">单体环绕</button>
+      <button type="button" id="gz-file">建筑档案</button>
+      <button type="button" id="gz-home">返回全景</button>
+    </div>
+  </aside>
+  <div id="gz-zoom" class="gz-panel">
+    <button type="button" aria-label="放大广州地图" id="gz-in">＋</button>
+    <button type="button" aria-label="缩小广州地图" id="gz-out">−</button>
+  </div>
+  <section id="gz-score" class="gz-panel" aria-label="珠江全城灯光秀控制" hidden>
+    <div class="gz-score-top">
+      <button type="button" id="gz-play" aria-label="暂停灯光秀">暂停</button>
+      <label for="gz-seek" id="gz-score-title">第 1 幕 · 珠水青潮</label>
+      <input id="gz-seek" type="range" min="0" max="47.9" step="0.1" value="5.5" aria-label="珠江灯光秀进度">
+      <output id="gz-score-time" for="gz-seek">5.5 / 48 s</output>
+    </div>
+    <div class="gz-act-row">
+      <button type="button" data-gz-act="0" data-gz-t="5.5" aria-pressed="true">01 珠水青潮</button>
+      <button type="button" data-gz-act="1" data-gz-t="17.5" aria-pressed="false">02 纤腰映江</button>
+      <button type="button" data-gz-act="2" data-gz-t="29.5" aria-pressed="false">03 木棉流金</button>
+      <button type="button" data-gz-act="3" data-gz-t="41.5" aria-pressed="false">04 羊城合奏</button>
+    </div>
+  </section>
+  <button type="button" id="gz-restore" hidden>显示控件</button>
+  <div id="gz-status" role="status" aria-live="polite"></div>
+  <dialog id="gz-archive" class="atlas-dialog">
+    <div class="gz-panel-head">
+      <div><small id="gz-archive-area"></small><h2 id="gz-archive-name"></h2></div>
+      <button type="button" data-gz-close="archive" aria-label="关闭建筑档案">×</button>
+    </div>
+    <p id="gz-archive-desc"></p>
+    <div id="gz-archive-tags"></div>
+    <div id="gz-media"></div>
+    <a id="gz-primary" target="_blank" rel="noopener">Wikimedia Commons 原图与署名 ↗</a>
+  </dialog>
+</div>

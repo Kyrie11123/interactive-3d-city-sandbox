@@ -101,14 +101,15 @@ async function build() {
   const zipped=zlib.gzipSync(Buffer.from(JSON.stringify(city)),{level:9}).toString('base64');
   const license = fs.readFileSync(path.join(modules,'three/LICENSE'),'utf8');
   const shanghaiData=require('../src/shanghai/pack.cjs')(embed,safeJson);
+  const guangzhouData=require('../src/guangzhou/pack.cjs')(embed,safeJson);
   const block = '<script type="application/octet-stream" id="city-data">'+zipped+'</script>\n'
     + media.join('\n')+'\n'
     + '<script type="text/plain" id="three-license">'+license+'</script>\n'
-    + '<script type="application/json" id="hz-manifest">'+safeJson(hzSites)+'</script>\n'+shanghaiData
+    + '<script type="application/json" id="hz-manifest">'+safeJson(hzSites)+'</script>\n'+shanghaiData+guangzhouData
     + '<script>'+atlasJs+'</script>\n<script>'+script+'</script>';
   const shell=fs.readFileSync(path.join(dir,'shell.html'),'utf8')
-    .replace('<!-- CITY_NAVIGATION -->',()=>fs.readFileSync(path.join(hz,'atlas.html'),'utf8')+fs.readFileSync(path.join(dir,'shanghai/atlas.html'),'utf8'))
-    .replace('</head>',()=>'<style>'+fs.readFileSync(path.join(hz,'atlas.css'),'utf8')+fs.readFileSync(path.join(dir,'shanghai/atlas.css'),'utf8')+'</style></head>');
+    .replace('<!-- CITY_NAVIGATION -->',()=>fs.readFileSync(path.join(hz,'atlas.html'),'utf8')+fs.readFileSync(path.join(dir,'shanghai/atlas.html'),'utf8')+fs.readFileSync(path.join(dir,'guangzhou/atlas.html'),'utf8'))
+    .replace('</head>',()=>'<style>'+fs.readFileSync(path.join(hz,'atlas.css'),'utf8')+fs.readFileSync(path.join(dir,'shanghai/atlas.css'),'utf8')+fs.readFileSync(path.join(dir,'guangzhou/atlas.css'),'utf8')+'</style></head>');
   if(!shell.includes('<!-- APP_SCRIPT -->'))throw new Error('Missing shell insertion point');
   const outputDir=path.join(project,'dist');
   fs.mkdirSync(outputDir,{recursive:true});

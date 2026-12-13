@@ -7,11 +7,13 @@ import {attachGroundDetail} from './ground-detail.js';
 import {attachPreciseStreets} from './precise-streets.js';
 import {showSections} from './city-show.js';
 import {createShanghaiController} from '../shanghai/controller.js';
+import {createGuangzhouController} from '../guangzhou/controller.js';
 
 const $=id=>document.getElementById(id);
 const hz=$('hz-experience'),sz=$('sz-experience'),chooser=$('atlas-chooser'),archive=$('hz-archive');
-const params=new URLSearchParams(location.search),names={hangzhou:'杭州',shenzhen:'深圳 · 南山',shanghai:'上海 · 外滩'};
+const params=new URLSearchParams(location.search),names={hangzhou:'杭州',shenzhen:'深圳 · 南山',shanghai:'上海 · 外滩',guangzhou:'广州 · 云山珠水'};
 const shanghai=createShanghaiController();
+const guangzhou=createGuangzhouController();
 let scoreRunning=true,seeking=false;
 function drawScore(_camera,_target,_flight,_world,seconds,playing){
   if(!Number.isFinite(seconds)||$('hz-score').hidden)return;
@@ -181,6 +183,7 @@ function currentFromUrl(){
   if(decodeURIComponent(location.pathname.split('/').pop()||'').startsWith('上海'))return 'shanghai';
   if(decodeURIComponent(location.pathname.split('/').pop()||'').startsWith('杭州'))return 'hangzhou';
   if(decodeURIComponent(location.pathname.split('/').pop()||'').startsWith('深圳'))return 'shenzhen';
+  if(decodeURIComponent(location.pathname.split('/').pop()||'').startsWith('广州'))return 'guangzhou';
   if(params.size&&!params.has('hz-renderer'))return 'shenzhen';
   try{const saved=localStorage.getItem('city-sandbox.place');if(Object.hasOwn(names,saved))return saved;}catch{}
   return 'shenzhen';
@@ -188,7 +191,7 @@ function currentFromUrl(){
 function activate(city){
   if(city===selectedCity)return;
   selectedCity=city;const showHz=city==='hangzhou';document.documentElement.dataset.city=city;
-  sz.hidden=city!=='shenzhen';hz.hidden=!showHz;shanghai.activate(city==='shanghai');document.title=names[city]+'城市沙盘';
+  sz.hidden=city!=='shenzhen';hz.hidden=!showHz;shanghai.activate(city==='shanghai');guangzhou.activate(city==='guangzhou');document.title=names[city]+'城市沙盘';
   for(const b of chooser.querySelectorAll('[data-to-city]'))b.setAttribute('aria-current',String(b.dataset.toCity===city));
   if(archive.open)archive.close();if(chooser.open)chooser.close();
   if(engine)engine.setActive(showHz);
@@ -201,7 +204,8 @@ for(const b of chooser.querySelectorAll('[data-to-city]'))b.onclick=()=>{
   try{localStorage.setItem('city-sandbox.place',city);}catch{}
   if(location.hash.slice(1)!==city)location.hash=city;
   activate(city);
-  (city==='shenzhen'?szCity:document.querySelector('#'+(city==='hangzhou'?'hz':'sh')+'-experience .atlas-opener')).focus({preventScroll:true});
+  const openerPrefix={hangzhou:'hz',shanghai:'sh',guangzhou:'gz'}[city];
+  (city==='shenzhen'?szCity:document.querySelector('#'+openerPrefix+'-experience .atlas-opener'))?.focus({preventScroll:true});
 };
 window.addEventListener('hashchange',()=>activate(currentFromUrl()));
 for(const [key,name] of Object.entries(kindNames)){

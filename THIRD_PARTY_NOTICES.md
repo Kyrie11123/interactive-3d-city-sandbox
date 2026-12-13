@@ -13,6 +13,7 @@ Kyrie 的 AI 实验室以 AGPL-3.0-only 发布本项目的原创软件。下表�
 | CNBH-10 m | 从 2020 年建筑高度栅格提取杭州、上海建筑高度估算，并与部分已有标注交叉核对。 | Wanben Wu. [CNBH-10 m](https://doi.org/10.5281/zenodo.7923866) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | CMAB v2 | 裁剪、配准逐栋屋顶与属性，在杭州、上海补充建筑轮廓和高度估算。 | Yecheng Zhang, Huimin Zhao, Ying Long. [数据 DOI](https://doi.org/10.6084/m9.figshare.27992417.v2) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | GHS-BUILT-H R2023A | 从 2018 年平均净建筑高度产品取样，用于杭州街区缺测区域的辅助估算。 | Martino Pesaresi, Panagiotis Politis, European Commission, Joint Research Centre. [数据与再利用条件](https://data.jrc.ec.europa.eu/dataset/85005901-3a49-48dd-9d19-6261354f56fe) |
+| AWS Terrain Tiles（Mapzen Terrarium） | 裁剪、重采样生成广州白云山摩星岭—瘦狗岭至珠江盆地真实起伏地形。 | 基于 SRTM / Copernicus 等开放 DEM 汇编 · [Registry of Open Data on AWS](https://registry.opendata.aws/terrain-tiles/) |
 
 **Copernicus DEM 致谢**  
 Produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.  
@@ -26,7 +27,7 @@ The organisations in charge of the Copernicus programme by law or by delegation 
 
 ## 地标摄影与外观参考
 
-上海、杭州的展示面板包含缩小的实景照片。深圳的对照图将照片与模型渲染并置。部分素材经过等比缩放、裁切、色彩调整、纹理提取或用于建筑外观生成参照。摄影及其改编部分沿用逐图所列条件。以署名－相同方式共享图片为基础、对相片表达所做的裁切、组合和纹理改编部分亦按相同版本的 CC BY-SA 提供。前海国际会议中心的参考来自场馆公开资料与自建形体导向图，详见[场馆介绍](https://www.qhicc.com.cn/VenueIntroduction)。
+上海、杭州、广州的展示面板包含缩小的实景照片。深圳的对照图将照片与模型渲染并置。部分素材经过等比缩放、裁切、色彩调整、纹理提取或用于建筑外观生成参照。摄影及其改编部分沿用逐图所列条件。以署名－相同方式共享图片为基础、对相片表达所做的裁切、组合和纹理改编部分亦按相同版本的 CC BY-SA 提供。前海国际会议中心的参考来自场馆公开资料与自建形体导向图，详见[场馆介绍](https://www.qhicc.com.cn/VenueIntroduction)。
 
 ### 深圳 · 南山
 
@@ -72,13 +73,30 @@ The organisations in charge of the Copernicus programme by law or by delegation 
 | 杭州奥体中心网球中心 | Charlie fong | [Tennis Center in Hangzhou Olympic Sports Expo Center.jpg](https://commons.wikimedia.org/wiki/File:Tennis_Center_in_Hangzhou_Olympic_Sports_Expo_Center.jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 | 岳王庙 · 忠烈祠 | Morio | [Zhonglieci 2016 January.jpg](https://commons.wikimedia.org/wiki/File:Zhonglieci_2016_January.jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 
+### 广东 · 广州
+
+| 沙盘地标 | 摄影署名 | 原作（Wikimedia Commons） | 许可 |
+| --- | --- | --- | --- |
+| 广州塔（小蛮腰） | Tim Wu | [Canton Tower 20241027.jpg](https://commons.wikimedia.org/wiki/File:Canton_Tower_20241027.jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| 广州东塔（周大福金融中心） | xiquinhosilva | [Guangzhou CTF Finance Centre in 2016.jpg](https://commons.wikimedia.org/wiki/File:Guangzhou_CTF_Finance_Centre_in_2016.jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| 广州西塔（国际金融中心） | xiquinhosilva | [20161210 Guangzhou International Finance Center.jpg](https://commons.wikimedia.org/wiki/File:20161210_Guangzhou_International_Finance_Center.jpg) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| 广州大剧院（双砾） | Mr a | [Guangzhou Opera House(Near).JPG](https://commons.wikimedia.org/wiki/File:Guangzhou_Opera_House%28Near%29.JPG) | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
+| 广东省博物馆（月光宝盒） | Shujianyang | [Guangdong Museum.jpg](https://commons.wikimedia.org/wiki/File:Guangdong_Museum.jpg) | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| 广州图书馆 | そらみみ | [Guangzhou Library 20170915.jpg](https://commons.wikimedia.org/wiki/File:Guangzhou_Library_20170915.jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| 海心沙亚运公园 | そらみみ | [Zhujiang River from Haixinsha Island 3.jpg](https://commons.wikimedia.org/wiki/File:Zhujiang_River_from_Haixinsha_Island_3.jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| 猎德大桥 | xiquinhosilva | [53337529014 Liede Bridge.jpg](https://commons.wikimedia.org/wiki/File:53337529014_Liede_Bridge.jpg) | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) |
+| 海心桥 | Nissangeniss | [Haixin Bridge (20210630) Part 2.jpg](https://commons.wikimedia.org/wiki/File:Haixin_Bridge_%2820210630%29_Part_2.jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| 天河体育中心主体育场 | 中少 | [Guangzhou Tianhe Stadium and Tianhebei CBD 20210522.jpg](https://commons.wikimedia.org/wiki/File:Guangzhou_Tianhe_Stadium_and_Tianhebei_CBD_20210522.jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| 琶洲广交会展馆 | 中少 | [Canton Fair Complex and Canton Fair Building.jpg](https://commons.wikimedia.org/wiki/File:Canton_Fair_Complex_and_Canton_Fair_Building.jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| 赤岗古塔 | Wikimedia Commons | [Chigang Pagoda night.jpg](https://commons.wikimedia.org/wiki/File:Chigang_Pagoda_night.jpg) | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
+
 ## 图形库与构建工具
 
 | 软件 | 用途 | 许可 |
 | --- | --- | --- |
 | Three.js r174（含 OrbitControls 与 GLTFLoader） | 渲染器、交互相机及模型加载 | [Three.js 的 MIT 全文](licenses/three-MIT.txt) |
 | Earcut 2.2.4，Mapbox | Three.js 多边形三角化实现所基于的算法 | [ISC 全文](licenses/earcut-ISC.txt) |
-| fflate 0.8.2，Arjun Barrett | 杭州、上海模块通过 Three.js 所附版本解压内嵌的城市数据 | [MIT 全文](licenses/fflate-MIT.txt) |
+| fflate 0.8.2，Arjun Barrett | 杭州、上海、广州模块通过 Three.js 所附版本解压内嵌的城市数据 | [MIT 全文](licenses/fflate-MIT.txt) |
 | esbuild 0.25.12，Evan Wallace | 将 JavaScript 打包到离线 HTML | [MIT 全文](licenses/esbuild-MIT.txt) |
 
 [许可文本目录](licenses/)内另附 ODbL 1.0、CC BY 2.0、CC BY 4.0、CC BY-SA 4.0 和 CC0 1.0。
